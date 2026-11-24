@@ -1,0 +1,68 @@
+/* Glass-inspired functional layers with quiet, legible content surfaces. */
+:root {
+  --glass-panel: rgba(252, 249, 255, .86);
+  --glass-border: rgba(255, 255, 255, .8);
+  --glass-shadow: inset 0 1px 0 #ffffffcc, inset 0 -1px 0 #78469b0a, 0 10px 32px #4523680a;
+}
+/* Solid fallbacks apply before backdrop-filter enhancement. */
+.experience .service-card,
+.experience #products .product-viewport,
+.experience #products .product-card,
+.experience .work-with-us,
+.experience #open-source .identity-card,
+.experience .workflow-node,
+.vision-section, .purpose-close {
+  background: var(--glass-panel);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.experience .service-detail-dialog,
+.experience .modal-panel { background: #faf7fff5; border: 1px solid var(--glass-border); box-shadow: inset 0 1px 0 #fff, 0 24px 80px #15082130; }
+.experience .service-detail-toolbar { background: #faf7fff0; }
+.experience .service-detail-footer { background: #eee4f8e8; }
+.experience .project-filters button,
+.experience #products .carousel-control,
+.service-controls > button,
+.chapter-nav a,
+.experience .drawer-close {
+  background: #faf7ffe6;
+  border: 1px solid #ffffffad;
+  box-shadow: inset 0 1px 0 #fff, 0 3px 12px #44215f08;
+}
+.experience .project-filters button[aria-pressed='true'] { background: #30203fe8; color: #fff; border-color: #ffffff30; box-shadow: inset 0 1px 0 #ffffff30, 0 4px 16px #30203f18; }
+.experience .project-call-button { box-shadow: inset 0 1px 0 #ffffff30, 0 6px 20px #26153520; }
+.experience .mobile-drawer { background: #f1e6faf5; border-left: 1px solid #fff; }
+.experience .drawer-links a.is-active,
+.experience .drawer-links a:hover { background: #ffffff90; border-color: #ffffffb3; box-shadow: inset 0 1px 0 #fff; }
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  /* Blur is reserved for small controls and overlapping navigation layers. */
+  .experience .project-filters button,
+  .experience #products .carousel-control,
+  .service-controls > button,
+  .chapter-nav a,
+  .experience .drawer-close {
+    background-color: #faf7ff91;
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+    backdrop-filter: blur(14px) saturate(125%);
+  }
+  .experience .project-filters button[aria-pressed='true'] { background-color: #30203fe8; }
+  .experience .mobile-drawer { background: #f1e6faeb; -webkit-backdrop-filter: blur(24px) saturate(115%); backdrop-filter: blur(24px) saturate(115%); }
+  .experience .service-detail-toolbar { -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  @media (min-width: 861px) {
+    .experience .nav-links { padding: 6px; border: 1px solid #ffffff30; border-radius: 18px; background: #21152b7a; box-shadow: inset 0 1px 0 #ffffff26, 0 6px 24px #100e1514; -webkit-backdrop-filter: blur(18px) saturate(125%); backdrop-filter: blur(18px) saturate(125%); gap: 4px; }
+  }
+}
+@media (max-width: 860px) {
+  .experience .site-header { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .experience .site-header .menu-toggle { background: #242124cc; border: 1px solid #ffffff50; box-shadow: inset 0 1px 0 #ffffff30, 0 4px 16px #100e1520; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --glass-panel: #faf7ff; }
+  .experience .mobile-drawer, .experience .modal-panel, .experience .service-detail-dialog, .experience .service-detail-toolbar { background: #faf7ff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .experience .nav-links { background: #242124; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .experience .project-filters button, .experience #products .carousel-control, .service-controls > button, .chapter-nav a, .experience .drawer-close { background: #faf7ff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .experience .project-filters button[aria-pressed='true'] { background: #30203f; }
+}
+@media (forced-colors: active) {
+  .experience .nav-links, .experience .mobile-drawer, .experience .service-detail-dialog { border: 1px solid CanvasText; box-shadow: none; }
+}
