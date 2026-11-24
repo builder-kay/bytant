@@ -29,7 +29,7 @@ html {
 body {
   margin: 0;
   color: var(--text);
-  font-family: "Poppins", Arial, sans-serif;
+  font-family: "DM Sans", Arial, sans-serif;
   background:
     radial-gradient(circle at 15% 8%, rgba(109, 40, 240, 0.12), transparent 28rem),
     radial-gradient(circle at 90% 15%, rgba(79, 70, 229, 0.1), transparent 26rem),
@@ -54,7 +54,7 @@ body::before {
 
 .font-display,
 .font-body {
-  font-family: "Poppins", Arial, sans-serif;
+  font-family: "DM Sans", Arial, sans-serif;
 }
 
 .gradient-text {
@@ -571,7 +571,7 @@ p {
 
 h1,
 h2 {
-  font-family: "Poppins", Arial, sans-serif;
+  font-family: "DM Sans", Arial, sans-serif;
   letter-spacing: 0;
 }
 
