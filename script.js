@@ -385,13 +385,15 @@ function setupProductCarousel() {
   const filterGroup = document.querySelector('.project-filters');
   const filters = [...document.querySelectorAll('[data-project-filter]')];
   const empty = document.querySelector('.project-empty');
+  const clientNote = document.querySelector('.client-work-note');
   const carousel = track.closest('.product-carousel');
   function filterProjects(category) {
     resetDrag();
     wheelDistance = 0;
     wheelUsed = false;
     clearTimeout(wheelTimer);
-    slides = allSlides.filter(slide => category === 'all' || (slide.dataset.services || '').split(' ').includes(category));
+    slides = allSlides.filter(slide => category === 'all' || (category === 'client' ? slide.dataset.projectType === 'client' : (slide.dataset.services || '').split(' ').includes(category)));
+    if (clientNote) clientNote.hidden = category !== 'client';
     allSlides.forEach(slide => { slide.hidden = !slides.includes(slide); });
     index = 0;
     rebuildDots();

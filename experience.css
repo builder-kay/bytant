@@ -962,3 +962,6 @@ body.service-detail-open { overflow: hidden; }
   -webkit-text-fill-color: transparent;
   padding-inline: .08em;
 }
+
+.experience .client-work-note { max-width: 68ch; margin: 20px auto 0; color: #75617f; font-size: 12px; line-height: 1.8; }
+.client-work-note[hidden] { display: none; }
