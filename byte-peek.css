@@ -1,0 +1,14 @@
+.byte-peek { position: fixed; z-index: 65; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); width: 140px; height: 185px; pointer-events: none; animation: byte-visit 6.4s both; transform-origin: 100% 80%; }
+.byte-character { position: absolute; width: 140px; height: 140px; bottom: 0; right: -20px; transform-origin: 70% 90%; animation: byte-nod 6.4s both; }
+.byte-pose { position: absolute; inset: 0; background-image: url('assets/img/byte-peek.webp'); background-size: 200% 100%; background-repeat: no-repeat; }
+.byte-smile { background-position: left center; animation: byte-smile 6.4s both; }
+.byte-wink { background-position: right center; opacity: 0; animation: byte-wink 6.4s both; }
+.byte-hello { position: absolute; top: 0; right: 32px; padding: 10px 17px; border: 1px solid #ffffffc9; border-radius: 18px 18px 4px 18px; background: #faf7fff0; box-shadow: inset 0 1px 0 #fff, 0 6px 18px #39205014; color: #613095; font: 600 14px 'DM Sans', sans-serif; animation: byte-greeting 6.4s both; }
+@keyframes byte-visit { 0% { transform: translateX(110%) rotate(12deg); } 12%, 22% { transform: translateX(46%) rotate(-8deg); } 35%, 73% { transform: translateX(0) rotate(0); } 83% { transform: translateX(24%) rotate(-5deg); } 100% { transform: translateX(115%) rotate(10deg); } }
+@keyframes byte-nod { 0%, 36%, 60%, 100% { transform: rotate(0); } 43% { transform: rotate(-5deg) translateY(-3px); } 49% { transform: rotate(2deg); } }
+@keyframes byte-wink { 0%, 48%, 59%, 100% { opacity: 0; } 50%, 57% { opacity: 1; } }
+@keyframes byte-greeting { 0%, 30%, 78%, 100% { opacity: 0; transform: translateY(8px) scale(.92); } 38%, 70% { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 560px) { .byte-peek { width: 112px; height: 155px; bottom: max(14px, env(safe-area-inset-bottom)); } .byte-character { width: 112px; height: 112px; right: -16px; } .byte-hello { font-size: 12px; right: 24px; padding: 8px 14px; } }
+@media (prefers-reduced-motion: reduce) { .byte-peek { display: none; } }
+
+@keyframes byte-smile { 0%, 48%, 59%, 100% { opacity: 1; } 50%, 57% { opacity: 0; } }
