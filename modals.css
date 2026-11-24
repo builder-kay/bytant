@@ -1,0 +1,54 @@
+/* Shared modal hierarchy: glass framing, calm content, clear actions. */
+.experience .modal { padding: 20px; background: #160e24a6; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.experience .inquiry-modal { width: min(100%, 860px); padding: 0; border-radius: 26px; max-height: calc(100dvh - 40px); overscroll-behavior: contain; background: #faf7fff5; }
+.inquiry-toolbar, .experience .service-detail-toolbar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 28px; border-bottom: 1px solid #78469b18; background: #faf7fff0; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.inquiry-toolbar > span, .experience .service-detail-toolbar > span { font-size: 10px; letter-spacing: .14em; color: #826493; }
+.experience .inquiry-toolbar .modal-close, .experience .service-detail-toolbar button { position: static; width: auto; height: auto; min-height: 40px; padding: 9px 18px; border: 1px solid #80519f25; border-radius: 999px; background: #ffffff9c; color: #513164; font: 500 12px 'DM Sans', sans-serif; cursor: pointer; }
+.experience .inquiry-modal .modal-hero { padding: 36px 40px 28px; border: 0; }
+.experience .inquiry-modal .modal-hero .eyebrow { font-size: 10px; margin-bottom: 16px; }
+.experience .inquiry-modal .modal-hero h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.1; margin-bottom: 18px; letter-spacing: -.045em; }
+.experience .inquiry-modal .modal-hero > p:last-child { color: #7b6886; font-size: 14px; max-width: 60ch; }
+.experience .inquiry-form { padding: 0 40px 32px; gap: 24px; }
+.inquiry-group { min-width: 0; padding: 24px; margin: 0; border: 1px solid #ffffffd9; border-radius: 18px; background: #ffffff70; display: grid; gap: 20px; }
+.inquiry-group legend { padding: 0 8px; font: 500 16px 'Space Grotesk', sans-serif; color: #50335f; letter-spacing: -.02em; }
+.experience .inquiry-form .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.experience .inquiry-form label { gap: 9px; font-size: 12px; font-weight: 500; color: #65516f; letter-spacing: 0; }
+.experience .inquiry-form input, .experience .inquiry-form select, .experience .inquiry-form textarea { min-height: 48px; padding: 13px 15px; border: 1px solid #89649f30; border-radius: 10px; background-color: #fff9; color: #302038; font: 400 15px/1.5 'DM Sans', sans-serif; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.experience .inquiry-form select { padding-right: 38px; }
+.experience .inquiry-form option { color: #302038; background: #fff; }
+.experience .inquiry-form input::placeholder, .experience .inquiry-form textarea::placeholder { color: #97869f; opacity: 1; }
+.experience .inquiry-form input:focus, .experience .inquiry-form select:focus, .experience .inquiry-form textarea:focus { border-color: #9361c1; background-color: #fff; box-shadow: 0 0 0 3px #9361c114; outline: none; }
+.experience .inquiry-hint { margin: -4px 0 0; max-width: 65ch; color: #887390; font-size: 11px; line-height: 1.7; }
+.experience .inquiry-submit { width: 100%; justify-content: center; min-height: 52px; border-radius: 999px; background: #30203f; color: #fff; font-size: 13px; }
+.experience .inquiry-submit:hover { background: #6d28f0; }
+.experience .inquiry-modal .quick-contact { margin: 0; padding: 22px 40px 28px; border-top: 1px solid #78469b18; background: #eee4f850; gap: 12px 18px; font-size: 12px; }
+.experience .quick-contact button { min-height: 36px; padding: 8px 14px; border-radius: 999px; background: #ffffff70; }
+.experience .service-detail-dialog { border-radius: 24px; background: #faf7fff5; }
+.experience .service-detail-image { height: clamp(180px, 27vh, 300px); }
+.experience .service-detail-body { max-width: 1000px; padding: 40px clamp(24px, 5vw, 64px) 48px; }
+.experience .service-detail-body h2 { font-size: clamp(32px, 4.5vw, 56px); }
+.experience .service-detail-intro { max-width: 62ch; font-size: 18px; line-height: 1.8; }
+.experience .service-detail-body section { margin-top: 28px; padding: 28px; border: 1px solid #ffffffd9; border-radius: 18px; background: #ffffff70; }
+.experience .service-detail-body h3 { font-size: 22px; margin-bottom: 18px; }
+.experience .service-detail-body li { padding-block: 7px; font-size: 15px; }
+.experience .service-detail-footer { padding: 24px max(28px, calc((100% - 872px) / 2)); background: #eee4f8e8; }
+.experience .service-detail-footer .primary-btn { min-width: 150px; }
+@media (max-width: 560px) {
+ .experience .modal { padding: 8px; }
+ .experience .inquiry-modal { max-height: calc(100dvh - 16px); border-radius: 20px; }
+ .inquiry-toolbar, .experience .service-detail-toolbar { padding: 12px 20px; }
+ .experience .inquiry-modal .modal-hero { padding: 28px 22px 24px; }
+ .experience .inquiry-form { padding: 0 16px 24px; gap: 20px; }
+ .inquiry-group { padding: 20px 16px; }
+ .experience .inquiry-form .form-grid { grid-template-columns: 1fr; }
+ .experience .inquiry-form input, .experience .inquiry-form select, .experience .inquiry-form textarea { font-size: 16px; }
+ .experience .inquiry-modal .quick-contact { padding: 20px 22px; }
+ .experience .service-detail-dialog { border-radius: 16px; }
+ .experience .service-detail-body { padding: 28px 18px; }
+ .experience .service-detail-body section { padding: 22px 18px; }
+ .experience .service-detail-footer { padding: 20px 24px; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+ .experience .inquiry-modal, .experience .service-detail-dialog, .inquiry-toolbar, .experience .service-detail-toolbar { background: #faf7ff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+ .inquiry-group, .experience .service-detail-body section { background: #fff; border-color: #9e86ad; }
+}

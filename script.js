@@ -416,7 +416,7 @@ document.addEventListener('keydown', (event) => {
   if (event.key !== 'Tab') return;
   const activeDialog = document.querySelector('.modal:not(.hidden)') || document.querySelector('.mobile-drawer.is-open');
   if (!activeDialog) return;
-  const focusable = Array.from(activeDialog.querySelectorAll('button, a[href], input, textarea, [tabindex="0"]')).filter(el => !el.disabled && el.getClientRects().length);
+  const focusable = Array.from(activeDialog.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]')).filter(el => !el.disabled && el.getClientRects().length);
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
   if (event.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) {

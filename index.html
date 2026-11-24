@@ -49,6 +49,7 @@
   <link rel="stylesheet" href="scrollbars.css">
   <link rel="stylesheet" href="glass.css">
   <link rel="stylesheet" href="byte-peek.css">
+  <link rel="stylesheet" href="modals.css">
 </head>
 
 <body class="experience">
@@ -379,17 +380,20 @@
 
   <div id="contact-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="contact-title">
     <div class="modal-panel polished-modal inquiry-modal">
-      <button class="modal-close" id="close-contact-modal" type="button" aria-label="Close contact dialog"><i class="fa-solid fa-xmark"></i></button>
+      <div class="inquiry-toolbar"><span>BYTANT / HIRE US</span><button class="modal-close" id="close-contact-modal" type="button" aria-label="Close contact dialog">Close</button></div>
       <div class="modal-hero"><p class="eyebrow">Hire us</p><h2 id="contact-title">Tell us what you need.</h2><p>Share your requirements. We will prepare a WhatsApp message for you to review and send to Team Bytant.</p></div>
       <form id="project-inquiry-form" class="inquiry-form">
-        <div class="form-grid">
+        <fieldset class="inquiry-group"><legend>Your details</legend><div class="form-grid">
           <label><span>Person or organization name</span><input name="name" autocomplete="name" required placeholder="Your name or organization"></label>
           <label><span>Email or phone</span><input name="contact" required placeholder="Email address or phone number"></label>
           <label><span>WhatsApp contact</span><input name="whatsapp" type="tel" autocomplete="tel" required placeholder="Include your country code, e.g. +233"></label>
+        </div></fieldset>
+        <fieldset class="inquiry-group"><legend>The brief</legend>
           <label><span>Required service</span><select name="projectType" required><option value="">Choose a service</option><option>Website or web platform</option><option>Mobile application</option><option>AI solution</option><option>Data analysis or dashboard</option><option>Cybersecurity support</option><option>Product design or prototype</option><option>Graphic design or branding</option><option>Technology partnership</option><option>Something else</option></select></label>
-        </div>
         <label><span>More about the required service</span><textarea name="summary" rows="4" required placeholder="Describe what you need, who it is for, and what you want to achieve."></textarea></label>
         <label><span>Anything else we should know? (optional)</span><textarea name="additionalNotes" rows="3" placeholder="Share any deadlines, budget, references, or other requirements."></textarea></label>
+        </fieldset>
+        <p class="inquiry-hint">Review your message in WhatsApp before sending. Your inquiry is only sent when you choose to send it there.</p>
         <button class="primary-btn inquiry-submit" type="submit"><i class="fa-brands fa-whatsapp"></i> Review and send on WhatsApp</button>
       </form>
       <div class="quick-contact"><span>Prefer email?</span><a href="mailto:teambytant@gmail.com">teambytant@gmail.com</a><button type="button" id="copy-email-btn" data-email="teambytant@gmail.com">Copy email</button></div>
