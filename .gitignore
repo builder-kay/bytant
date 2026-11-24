@@ -1,0 +1,5 @@
+# Local previews and temporary verification artifacts
+/tmp/
+.DS_Store
+Thumbs.db
+*.log
