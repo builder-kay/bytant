@@ -968,3 +968,22 @@ body.service-detail-open { overflow: hidden; }
 
 /* Give the closing call to action more separation from its headline. */
 .experience .final-call > .project-call-button { margin-top: 24px; }
+
+/* Cinematic movement uses the existing photo, with no video download. */
+.experience .hero { clip-path: inset(0 calc((100% - 100vw) / 2)); }
+@media (prefers-reduced-motion: no-preference) {
+  .experience .hero::before {
+    transform-origin: 60% 45%;
+    animation: hero-photo-drift 24s ease-in-out infinite alternate;
+    animation-play-state: paused;
+  }
+  .experience .hero.hero-motion-visible::before { animation-play-state: running; }
+  .experience .hero.hero-motion-paused::before { animation-play-state: paused; }
+}
+@keyframes hero-photo-drift {
+  from { transform: translateX(-50%) scale(1.015); }
+  to { transform: translateX(-50%) translateY(-.5%) scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience .hero::before { animation: none; transform: translateX(-50%); }
+}

@@ -1,6 +1,17 @@
 (() => {
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    new IntersectionObserver(([entry]) => {
+      hero.classList.toggle('hero-motion-visible', entry.isIntersecting);
+    }).observe(hero);
+    const syncHero = () => hero.classList.toggle('hero-motion-paused', document.hidden || document.body.matches('.modal-open, .drawer-open, .service-detail-open'));
+    document.addEventListener('visibilitychange', syncHero);
+    new MutationObserver(syncHero).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    syncHero();
+  }
+
   const running = new Set();
   function enter(element, delay = 0) {
     if (preference.matches) return;
