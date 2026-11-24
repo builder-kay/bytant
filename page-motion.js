@@ -20,7 +20,7 @@
     });
   }, { threshold: .08 });
   // Animate the contents of transformed slider cards, not their positioning layers.
-  document.querySelectorAll('.section-heading, .about-prose, .how-we-work-intro, .impact-intro, .workflow-node, .identity-card, .project-call-content, .final-call h2, .final-call > button, .footer-main, .page-intro h1, .purpose-section h2, .purpose-section .statement, .commitments li, .purpose-close').forEach(el => observer.observe(el));
+  document.querySelectorAll('.section-heading, .about-prose, .how-we-work-intro, .impact-intro, .workflow-node, .identity-card, .project-call-content, .final-call h2, .final-call > button, .footer-main, .page-intro h1, .purpose-section h2, .purpose-section .statement, .commitments li, .purpose-close, .journal-heading, .story-preview, .journal-about').forEach(el => observer.observe(el));
   document.querySelectorAll('.hero .title-line, .hero-lede, .hero-actions, .hero-youtube').forEach((el, i) => enter(el, i * 90));
   const dialog = document.querySelector('.service-detail-dialog');
   if (dialog) new MutationObserver(() => {
