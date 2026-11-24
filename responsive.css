@@ -1,0 +1,20 @@
+/* Responsive corrections verified against phone and tablet viewports. */
+/* Keep the glass rim while preventing overlapping service text showing through. */
+.experience .service-slider.is-ready .service-card { background: #f9f4ff; }
+.experience #products .carousel-control:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 560px) {
+  .experience .hero-actions { flex-wrap: wrap; justify-content: center; }
+  .experience .hero-actions .primary-btn, .experience .hero-actions .ghost-btn { max-width: 100%; }
+  .experience .footer-contact a, .experience .quick-contact a { overflow-wrap: anywhere; }
+  .experience .service-detail-footer .primary-btn { flex: 1 0 auto; }
+}
+@media (max-width: 360px) {
+  .experience .hero-actions { gap: 12px; }
+  .experience .hero-actions .primary-btn, .experience .hero-actions .ghost-btn { padding-inline: 16px; }
+}
+@media (max-height: 500px) and (max-width: 860px) {
+  .experience .mobile-drawer { gap: 16px; padding-block: 16px; }
+  .experience .drawer-header { padding-bottom: 12px; }
+  .experience .drawer-links { gap: 2px; }
+  .experience .drawer-actions { padding-top: 16px; }
+}

@@ -3,8 +3,10 @@
 function setupTouchSwipe(surface, onMove, onFinish) {
   let gesture;
   let suppressClick = false;
+  let clickTimer;
   surface.addEventListener('touchstart', event => {
     if (event.touches.length !== 1) { cancel(); return; }
+    clearTimeout(clickTimer);
     suppressClick = false;
     const touch = event.touches[0];
     gesture = { id: touch.identifier, x: touch.clientX, y: touch.clientY, dx: 0, horizontal: false };
@@ -36,6 +38,8 @@ function setupTouchSwipe(surface, onMove, onFinish) {
     gesture = null;
     suppressClick = suppressClick || swipe;
     onFinish(swipe ? (dx < 0 ? 1 : -1) : 0);
+    clearTimeout(clickTimer);
+    clickTimer = setTimeout(() => { suppressClick = false; }, 400);
   });
   function cancel() { gesture = null; onFinish(0); }
   surface.addEventListener('touchcancel', cancel);
