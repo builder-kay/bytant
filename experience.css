@@ -105,7 +105,7 @@
 .experience .product-dot { background: #564c63; }.experience .product-dot.is-active { background: #c3ff7e; }
 .experience .impact-section { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(42px, 8vw, 140px); align-items: end; border-top: 1px solid var(--line); }
 .impact-intro h2 { margin: 0; }
-.impact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.impact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .impact-grid article { min-height: 150px; display: flex; align-items: flex-start; justify-content: center; flex-direction: column; padding: 22px; border-right: 1px solid var(--line); transition: background .3s, color .3s, transform .4s cubic-bezier(.2,.7,.2,1); }
 .impact-grid article:last-child { border-right: 0; }
 .impact-grid article:hover { background: #f3eef9; transform: translateY(-5px); }
@@ -682,7 +682,7 @@
 /* Impact figures stay together in one horizontal row. */
 .experience .impact-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%;
   overflow-x: auto;
   border: 1px solid #6d28f01c;
@@ -713,7 +713,7 @@
   to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 @media (max-width: 560px) {
-  .experience .impact-grid { grid-template-columns: repeat(4, minmax(145px, 1fr)); }
+  .experience .impact-grid { grid-template-columns: repeat(3, minmax(145px, 1fr)); }
   .experience .impact-grid article { min-height: 145px; }
 }
 @media (prefers-reduced-motion: reduce) {
