@@ -1,6 +1,6 @@
 /* Glass-inspired functional layers with quiet, legible content surfaces. */
 :root {
-  --glass-panel: rgba(252, 249, 255, .86);
+  --glass-panel: rgba(252, 249, 255, .68);
   --glass-border: rgba(255, 255, 255, .8);
   --glass-shadow: inset 0 1px 0 #ffffffcc, inset 0 -1px 0 #78469b0a, 0 10px 32px #4523680a;
 }
@@ -41,23 +41,65 @@
   .service-controls > button,
   .chapter-nav a,
   .experience .drawer-close {
-    background-color: #faf7ff91;
-    -webkit-backdrop-filter: blur(14px) saturate(125%);
-    backdrop-filter: blur(14px) saturate(125%);
+    background: linear-gradient(145deg, #ffffff80, #ffffff18 48%, #ffffff38);
+    -webkit-backdrop-filter: blur(12px) saturate(155%);
+    backdrop-filter: blur(12px) saturate(155%);
   }
   .experience .project-filters button[aria-pressed='true'] { background-color: #30203fe8; }
-  .experience .mobile-drawer { background: #f1e6faeb; -webkit-backdrop-filter: blur(24px) saturate(115%); backdrop-filter: blur(24px) saturate(115%); }
+  .experience .mobile-drawer { background: linear-gradient(150deg, #fcf8ffe8, #eee0face); -webkit-backdrop-filter: blur(24px) saturate(145%); backdrop-filter: blur(24px) saturate(145%); }
   .experience .service-detail-toolbar { -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
   @media (min-width: 861px) {
-    .experience .nav-links { padding: 6px; border: 1px solid #ffffff30; border-radius: 18px; background: #21152b7a; box-shadow: inset 0 1px 0 #ffffff26, 0 6px 24px #100e1514; -webkit-backdrop-filter: blur(18px) saturate(125%); backdrop-filter: blur(18px) saturate(125%); gap: 4px; }
+    .experience .nav-links { padding: 6px; border: 1px solid #ffffff30; border-radius: 999px; background: linear-gradient(145deg, #ffffff30, #21152b35 55%, #ffffff14); box-shadow: inset 0 1px 0 #ffffff80, inset 0 -1px 0 #ffffff26, 0 8px 28px #100e1526; -webkit-backdrop-filter: blur(18px) saturate(125%); backdrop-filter: blur(18px) saturate(125%); gap: 4px; }
   }
 }
 @media (max-width: 860px) {
   .experience .site-header { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .experience .site-header .menu-toggle { background: #242124cc; border: 1px solid #ffffff50; box-shadow: inset 0 1px 0 #ffffff30, 0 4px 16px #100e1520; }
 }
+/* Reflective rims and responsive, softly rounded controls. */
+.experience .project-filters button,
+.experience #products .carousel-control,
+.service-controls > button,
+.chapter-nav a,
+.experience .drawer-close {
+  border-color: #ffffffa6 #ffffff40 #b48acc45 #ffffff80;
+  box-shadow: inset 0 1px 1px #ffffffe0, inset 0 -1px 1px #ffffff50, 0 4px 14px #44215f10;
+  transition: background 280ms ease, box-shadow 280ms ease, transform 350ms cubic-bezier(.2,.8,.2,1);
+}
+@media (hover: hover) {
+  .experience .project-filters button:hover,
+  .experience #products .carousel-control:hover,
+  .service-controls > button:hover,
+  .chapter-nav a:hover { transform: translateY(-2px); box-shadow: inset 0 1px 1px #fff, inset 0 -1px 1px #ffffff80, 0 8px 24px #62318718; }
+}
+.experience .project-filters button:active,
+.experience #products .carousel-control:active,
+.service-controls > button:active,
+.chapter-nav a:active { transform: scale(.97); }
+.experience .nav-links a { border-radius: 999px; }
+.experience .nav-links a.is-active,
+.experience .nav-links a:hover { background: linear-gradient(145deg, #ffffff40, #ffffff12); box-shadow: inset 0 1px 0 #ffffff70, 0 2px 8px #100e1510; }
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) {
+  .experience .hero .ghost-btn,
+  .experience .site-header .menu-toggle {
+    background: linear-gradient(145deg, #ffffff30, #18101e66);
+    border: 1px solid #ffffff70;
+    box-shadow: inset 0 1px 0 #ffffff80, inset 0 -1px 0 #ffffff20, 0 8px 24px #100e1520;
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+  }
+  .experience .hero .ghost-btn { border-radius: 999px; }
+  .experience .modal-panel,
+  .experience .service-detail-dialog { background: linear-gradient(145deg, #fcf9fff0, #f1e6fae8); -webkit-backdrop-filter: blur(24px) saturate(135%); backdrop-filter: blur(24px) saturate(135%); }
+  .experience .service-detail-toolbar { background: linear-gradient(145deg, #ffffffc9, #f1e6faad); box-shadow: inset 0 1px 0 #fff, 0 2px 12px #44215f08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience .project-filters button, .experience #products .carousel-control, .service-controls > button, .chapter-nav a { transition: none; transform: none; }
+}
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
   :root { --glass-panel: #faf7ff; }
+  .experience .hero .ghost-btn, .experience .site-header .menu-toggle { background: #242124; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .experience .nav-links a:hover, .experience .nav-links a.is-active { background: #51336b; }
   .experience .mobile-drawer, .experience .modal-panel, .experience .service-detail-dialog, .experience .service-detail-toolbar { background: #faf7ff; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .experience .nav-links { background: #242124; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .experience .project-filters button, .experience #products .carousel-control, .service-controls > button, .chapter-nav a, .experience .drawer-close { background: #faf7ff; -webkit-backdrop-filter: none; backdrop-filter: none; }
