@@ -18,3 +18,12 @@
   .experience .drawer-links { gap: 2px; }
   .experience .drawer-actions { padding-top: 16px; }
 }
+
+/* Keep all three impact figures visible on narrow screens. */
+@media (max-width: 560px) {
+  .experience .impact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; }
+  .experience .impact-grid article { min-width: 0; min-height: 120px; padding: 22px 6px; }
+  .experience .impact-grid strong,
+  .experience .impact-grid article:last-child strong { font-size: clamp(25px, 7vw, 36px); letter-spacing: -.05em; }
+  .experience .impact-grid span { max-width: 100%; font-size: clamp(8px, 2.2vw, 10px); letter-spacing: .05em; line-height: 1.5; overflow-wrap: normal; }
+}
