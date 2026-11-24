@@ -947,3 +947,18 @@ body.service-detail-open { overflow: hidden; }
 .quick-contact #copy-email-btn.is-copied { color: #326a50; background: #e3f2e9; border-color: #9bc6ad; }
 .copy-email-status { flex-basis: 100%; color: #655570; font-size: 11px; line-height: 1.6; }
 .copy-email-status:empty { display: none; }
+
+/* The startup's purpose leads; its products and client services support it. */
+.experience .hero .hero-slogan .title-accent {
+  display: table;
+  margin: 8px auto 0;
+  font-size: 1em;
+  line-height: 1.1;
+  font-style: italic;
+  color: #dcc0ff;
+  background: linear-gradient(110deg, #e9d8ff, #b88aff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-inline: .08em;
+}
