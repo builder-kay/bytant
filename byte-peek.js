@@ -1,39 +1,62 @@
 (() => {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  if (preference.matches) return;
-  const key = 'bytant-byte-greeting';
-  try { if (sessionStorage.getItem(key)) return; } catch {}
-  let shown = false;
-  let timer;
+  if (!('IntersectionObserver' in window)) return;
+  const moments = [
+    { selector: '#who-we-are', greeting: 'Hi!' },
+    { selector: '#products', greeting: 'Take a look!' },
+    { selector: '.final-call', greeting: "Let's build!" }
+  ].map(moment => ({ ...moment, element: document.querySelector(moment.selector), used: false, visible: false })).filter(moment => moment.element);
+  const cooldown = 75000;
+  let lastShown = -Infinity;
+  let appearances = 0;
+  let idleTimer;
+  let hideTimer;
   let host;
+  let loading = false;
+  let lastScroll = performance.now();
+  const image = new Image();
   const busy = () => document.hidden || document.body.matches('.drawer-open, .modal-open, .service-detail-open');
   function hide() {
-    clearTimeout(timer);
+    clearTimeout(hideTimer);
     if (host) { host.remove(); host = null; }
   }
-  async function show() {
-    if (shown || busy() || preference.matches) return;
-    shown = true;
-    const image = new Image();
+  function eligible(moment) {
+    return moment.visible && !moment.used && !preference.matches && !busy() && !host && appearances < 3 && performance.now() - lastShown >= cooldown;
+  }
+  async function show(moment) {
+    if (loading || !eligible(moment)) return;
+    loading = true;
     image.src = 'assets/img/byte-peek.webp';
-    try { await image.decode(); } catch { return; }
-    if (busy() || preference.matches) { shown = false; return; }
+    try { await image.decode(); } catch { loading = false; return; }
+    loading = false;
+    if (!eligible(moment) || performance.now() - lastScroll < 1600) return;
     host = document.createElement('div');
     host.className = 'byte-peek';
     host.setAttribute('aria-hidden', 'true');
-    host.innerHTML = '<span class="byte-hello">Hi!</span><div class="byte-character"><span class="byte-pose byte-smile"></span><span class="byte-pose byte-wink"></span></div>';
+    host.innerHTML = '<span class="byte-hello"></span><div class="byte-character"><span class="byte-pose byte-smile"></span><span class="byte-pose byte-wink"></span></div>';
+    host.querySelector('.byte-hello').textContent = moment.greeting;
     document.body.appendChild(host);
-    try { sessionStorage.setItem(key, '1'); } catch {}
-    timer = setTimeout(hide, 6500);
-    window.removeEventListener('scroll', onScroll);
+    moment.used = true;
+    appearances++;
+    lastShown = performance.now();
+    hideTimer = setTimeout(hide, 6500);
   }
-  function onScroll() {
-    if (scrollY < Math.max(350, innerHeight * .7) || shown) return;
-    clearTimeout(timer);
-    timer = setTimeout(show, 350);
+  function schedule() {
+    clearTimeout(idleTimer);
+    if (busy() || preference.matches || host || appearances >= 3) return;
+    const moment = moments.find(eligible);
+    if (moment) idleTimer = setTimeout(() => show(moment), Math.max(0, 1700 - (performance.now() - lastScroll)));
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) hide(); });
-  new MutationObserver(() => { if (busy()) hide(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-  preference.addEventListener('change', () => { if (preference.matches) { hide(); window.removeEventListener('scroll', onScroll); } });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const moment = moments.find(item => item.element === entry.target);
+      if (moment) moment.visible = entry.isIntersecting;
+    });
+    schedule();
+  }, { rootMargin: '-15% 0px -20% 0px', threshold: 0 });
+  moments.forEach(moment => observer.observe(moment.element));
+  window.addEventListener('scroll', () => { lastScroll = performance.now(); schedule(); }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hide(); else schedule(); });
+  new MutationObserver(() => { if (busy()) { clearTimeout(idleTimer); hide(); } else schedule(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  preference.addEventListener('change', () => { clearTimeout(idleTimer); if (preference.matches) hide(); else schedule(); });
 })();
