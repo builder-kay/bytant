@@ -1,0 +1,14 @@
+.cookie-note { position: fixed; bottom: max(20px, env(safe-area-inset-bottom)); left: 24px; z-index: 70; width: min(360px, calc(100vw - 48px)); padding: 22px; border: 1px solid #ffffffbf; border-radius: 22px; background: #faf7fff5; box-shadow: inset 0 1px 0 #fff, 0 12px 40px #26153520; color: #302038; font-family: 'DM Sans',sans-serif; }
+.cookie-note[hidden] { display: none; }
+.cookie-note strong { font: 500 20px/1.25 'Space Grotesk',sans-serif; letter-spacing: -.035em; }
+.cookie-note p { margin: 10px 0 18px; font-size: 12px; line-height: 1.8; color: #75617f; }
+.cookie-note-actions { display: flex; align-items: center; gap: 20px; }
+.cookie-note button { min-height: 40px; padding: 10px 18px; border: 1px solid #ffffff40; border-radius: 999px; color: #fff; background: #30203f; font: 500 12px 'DM Sans',sans-serif; cursor: pointer; }
+.cookie-note button:hover { background: #6d28f0; }
+.cookie-note a { font-size: 11px; color: #78518f; text-decoration: underline; text-underline-offset: 3px; }
+.cookie-note :focus-visible { outline: 2px solid #6d28f0; outline-offset: 4px; }
+@supports ((backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px))) { .cookie-note { background: linear-gradient(145deg,#faf7ffed,#f1e6fadb); -webkit-backdrop-filter: blur(18px) saturate(130%); backdrop-filter: blur(18px) saturate(130%); } }
+@media(max-width:560px) { .cookie-note { left: 16px; bottom: max(16px,env(safe-area-inset-bottom)); width: calc(100vw - 32px); padding: 18px 20px; } }
+@media(prefers-reduced-motion:no-preference) { .cookie-note { animation: cookie-note-enter 350ms cubic-bezier(.2,.75,.25,1); } }
+@keyframes cookie-note-enter { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@media(prefers-reduced-transparency:reduce), (prefers-contrast:more) { .cookie-note { background: #faf7ff; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: #78518f; } }
