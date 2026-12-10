@@ -1,0 +1,77 @@
+/* Readability pass: raise supporting copy and compact interface text site-wide. */
+body.experience p:not(.eyebrow):not(.hero-eyebrow),
+.page-main p:not(.page-eyebrow),
+body:has(.purpose-section) p:not(.eyebrow) {
+  font-size: max(15px, 1em);
+}
+
+body.experience :is(.eyebrow, .hero-eyebrow, .hero-origin, .hero-youtube, .art-label, .art-coordinate, .hero-bottom, .impact-grid span, .brand-wordmark small, .footer-bottom .copyright, .inquiry-form label, .quick-contact, .service-visual-label, .service-category, .service-tags, .project-filters button, .project-filter-status, .copy-email-status, .client-work-note, .pillar-card .eyebrow, .pillar-card .text-link, .audience-link, .why-item > span, .section-more .text-link, .product-copy > span, .product-copy > a, .final-note, .final-note button, .process-card > span, .working-principles span),
+.page-main :is(.page-eyebrow, .page-card-label, .product-disclaimer, .filter-row button, .page-note, .contact-form legend, .contact-form label),
+body:has(.purpose-section) :is(.eyebrow, .chapter-number, .art-caption, .mission-principles span, .commitment-number, .text-link),
+.cookie-note :is(p, a) {
+  font-size: max(12px, .8em);
+}
+
+body.experience :is(.primary-btn, .ghost-btn, .nav-links a, .nav-links button, .text-link, .footer-links a, .footer-contact a, .section-more a),
+.page-main :is(.page-nav a, .page-menu nav a, .page-cta, .page-button, .page-card-link, .page-footer-links a, .page-footer-contact a),
+.page-header :is(.page-nav a, .page-menu nav a, .page-cta),
+.page-footer :is(.page-footer-links a, .page-footer-contact a),
+body:has(.purpose-section) :is(.page-header nav, .button, footer nav a) {
+  font-size: max(14px, .875em);
+}
+
+.experience .impact-grid span { font-size: max(12px, .8em); }
+.experience .pillar-card p,
+.experience .audience-card p,
+.experience .why-item p,
+.experience .value-grid p,
+.experience .identity-card p,
+.experience .venture-card p,
+.experience .culture-card p,
+.experience .service-card p,
+.experience .product-copy p,
+.experience .section-copy > p:not(.eyebrow),
+.experience .section-heading > p:not(.eyebrow),
+.experience .how-we-work-intro p:last-child,
+.experience .project-call-description,
+.experience .copy-email-status,
+.experience .client-work-note,
+.page-main .page-card p,
+.page-main .page-card li,
+.page-main .page-note,
+.page-main .product-disclaimer,
+.page-main .steps-list p,
+.page-main .contact-aside p,
+.page-footer-brand p,
+.page-footer-bottom,
+body:has(.purpose-section) .supporting,
+body:has(.purpose-section) .commitments p,
+body:has(.purpose-section) footer p,
+body:has(.purpose-section) footer small {
+  font-size: max(15px, 1em);
+}
+
+.experience .inquiry-toolbar > span,
+.experience .service-detail-toolbar > span,
+.experience .inquiry-modal .modal-hero .eyebrow,
+.experience .inquiry-form label,
+.experience .inquiry-hint,
+.experience .inquiry-submit,
+.experience .inquiry-modal .quick-contact,
+.experience .service-detail-body li,
+.contact-form label,
+.contact-form legend,
+.contact-form .inquiry-hint,
+.copy-email-status,
+.cookie-note p,
+.cookie-note a {
+  font-size: max(14px, 1em);
+}
+
+@media (max-width: 560px) {
+  body.experience p:not(.eyebrow):not(.hero-eyebrow),
+  .page-main p:not(.page-eyebrow),
+  body:has(.purpose-section) p:not(.eyebrow) {
+    font-size: max(15px, 1em);
+  }
+}
