@@ -11,7 +11,7 @@ a:focus-visible { outline: 2px solid var(--purple); outline-offset: 6px; }
 .page-header { width: min(1320px, calc(100% - 64px)); margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
 .logo > span { display: grid; width: 40px; height: 42px; place-items: center; color: var(--purple); font: 600 38px/.9 'Space Grotesk',sans-serif; }
-.logo .mv-logo-mark { display: block; width: 28px; height: 42px; object-fit: contain; }
+.logo .mv-logo-full { display: block; width: 110px; height: auto; object-fit: contain; }
 .logo strong { display: grid; font: 600 19px/1 'Space Grotesk',sans-serif; letter-spacing: -.05em; }
 .logo small { margin-top: 5px; color: var(--muted); font: 700 8px 'DM Sans',sans-serif; letter-spacing: .15em; text-transform: uppercase; }
 .page-header nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; font-size: 13px; }
@@ -70,6 +70,8 @@ h3 { font-size: 25px; margin: 12px 0; letter-spacing: -.03em; }
 .text-link:hover { text-decoration: underline; }
 footer { width: min(1100px, calc(100% - 48px)); margin: auto; border-top: 1px solid var(--line); padding: 36px 0; text-align: center; }
 footer > a { font: 500 18px 'Space Grotesk',sans-serif; }
+.mv-footer-logo-link { display: block; width: fit-content; margin: 0 auto; }
+.mv-footer-logo { display: block; width: 150px; height: auto; object-fit: contain; }
 footer p, footer small { color: var(--muted); font-size: 11px; }
 footer nav { display: flex; justify-content: center; gap: 24px; margin: 20px 0; font-size: 12px; }
 @keyframes purpose-float { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-8px) rotate(-3deg); } }

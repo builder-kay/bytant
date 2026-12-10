@@ -18,8 +18,8 @@
 .experience .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: .16em; margin-bottom: 24px; }
 .experience .section { width: min(1320px, calc(100% - 96px)); padding: 110px 0; }
 .experience .site-header { position: absolute; inset: 0 0 auto; width: min(1440px, 100%); max-width: none; margin: auto; border: 0; border-bottom: 1px solid #2516381c; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; padding: 22px 48px; gap: 30px; }
-.experience .brand { display: flex; align-items: center; gap: 10px; height: auto; max-width: none; padding: 0; border: 0; border-radius: 0; background: #ffffff; box-shadow: none; }
-.experience .brand .brand-logo { width: 140px; height: 72px; max-width: none; object-fit: cover; filter: none; mix-blend-mode: multiply; }
+.experience .brand { display: flex; align-items: center; gap: 10px; width: auto; height: auto; max-width: none; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.experience .brand .brand-logo { display: block; width: 122px; height: auto; max-width: none; object-fit: contain; filter: none; mix-blend-mode: normal; }
 .experience .nav-links { gap: 12px; }
 .experience .nav-links a, .experience .nav-links button { color: #655d70; font-size: 15px; font-weight: 600; padding: 10px 12px; border-radius: 8px; white-space: nowrap; background: transparent; transition: color 220ms ease, background-color 220ms ease, transform 220ms ease; }
 .experience .nav-links a:hover, .experience .nav-links a.is-active { color: #c3ff7e; background: none; box-shadow: none; }
@@ -161,8 +161,8 @@
 .final-note button { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: #b69aff; font-size: 11px; cursor: pointer; }
 .experience .site-footer { display: block; width: min(1320px, calc(100% - 96px)); margin: 40px auto 0; padding: 55px 0 28px; border-radius: 0; border: 0; border-top: 1px solid var(--line); background: none; }
 .footer-main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(140px, .6fr) minmax(230px, .8fr); gap: clamp(35px, 7vw, 100px); }
-.experience .footer-brand { align-items: flex-start; }
-.experience .footer-brand img { display: block; width: 135px; height: 70px; flex: 0 0 auto; object-fit: cover; border: 0; background: #ffffff; filter: none; mix-blend-mode: multiply; }
+.experience .footer-brand { align-items: center; }
+.experience .footer-brand img.footer-logo-img { display: block; width: 150px; height: auto; flex: 0 0 150px; object-fit: contain; border: 0; background: transparent; filter: none; mix-blend-mode: normal; }
 .experience .footer-brand strong, .footer-links strong, .footer-contact strong { display: block; margin-bottom: 13px; color: var(--text); font: 600 14px 'Space Grotesk', sans-serif; }
 .experience .footer-brand p { max-width: 480px; margin: 0; color: var(--muted); font-size: 12px; }
 .footer-links, .footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; color: var(--muted); font-size: 12px; }
@@ -814,35 +814,10 @@
   border-top: 0;
   color: var(--text);
 }
-.experience .site-footer .footer-brand img { background: transparent; filter: invert(1) grayscale(1); mix-blend-mode: screen; }
+.experience .site-footer .footer-brand img.footer-logo-img { width: 150px; height: auto; background: transparent; filter: none; mix-blend-mode: normal; }
 .experience .site-footer .footer-bottom .copyright { color: #bdb5c6; }
 .experience .site-footer .social-links a { color: #e5dcec; border-color: #ffffff24; background: #ffffff08; }
 .experience .site-footer a:hover { color: #d7b8ff; }
-
-/* Original white parent logo; luminance becomes transparency without redrawing. */
-.experience .site-header .brand {
-  justify-content: flex-start;
-  width: 150px;
-  height: 76px;
-  overflow: hidden;
-  background: transparent;
-  flex-shrink: 0;
-}
-.experience .site-header .brand .brand-logo {
-  width: 216px;
-  height: 173px;
-  max-width: none;
-  flex-shrink: 0;
-  object-fit: contain;
-  transform: translate(-33px, -45px);
-  align-self: flex-start;
-  filter: url('assets/img/brandkit/logo-filter.svg#white-logo');
-  mix-blend-mode: normal;
-}
-@media (max-width: 860px) {
-  .experience .site-header .brand { width: 130px; height: 66px; }
-  .experience .site-header .brand .brand-logo { width: 187px; height: 150px; transform: translate(-29px, -39px); }
-}
 
 /* Photography gives each service a concrete visual context. */
 .service-visual::before, .service-visual::after { display: none; }
@@ -891,20 +866,12 @@ body.service-detail-open { overflow: hidden; }
 }
 
 /* Self-contained transparent logo, including mobile browsers. */
-.experience .site-header .brand .brand-logo {
-  width: 100%;
-  height: 100%;
-  transform: none;
-  object-fit: contain;
-  filter: none;
-  mix-blend-mode: normal;
-  background: transparent;
-}
+.experience .site-header .brand .brand-logo { width: 122px; height: auto; max-width: none; transform: none; object-fit: contain; filter: none; mix-blend-mode: normal; background: transparent; }
 
 /* Mobile navigation uses the current brand and the desktop link hierarchy. */
 .experience .mobile-drawer { width: min(90vw, 380px); padding: 24px; gap: 28px; background: #ecdcfa; border-left: 1px solid #ffffff80; }
 .experience .drawer-header { padding-bottom: 20px; border-bottom: 1px solid #6d28f020; }
-.experience .drawer-brand img { width: 145px; height: 72px; max-width: none; padding: 0; border: 0; border-radius: 0; background: transparent; filter: brightness(0) saturate(100%); opacity: .85; object-fit: contain; }
+.experience .drawer-brand img { width: 122px; height: auto; max-width: none; padding: 0; border: 0; border-radius: 0; background: transparent; filter: none; opacity: 1; object-fit: contain; }
 .experience .drawer-close { background: #ffffff70; border-color: #6d28f020; color: #613295; }
 .experience .drawer-links { gap: 8px; padding-top: 0; }
 .experience .drawer-links a { min-height: 48px; padding: 12px 16px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #51435f; font: 600 15px 'DM Sans', sans-serif; transition: background .2s, color .2s, border-color .2s; }
@@ -993,15 +960,8 @@ body.service-detail-open { overflow: hidden; }
   width: auto; height: auto; max-width: none; overflow: visible; gap: 10px;
   padding: 0; border: 0; border-radius: 0; background: transparent;
 }
-.experience .brand-mark, .experience .page-brand-mark {
-  display: grid; flex: 0 0 auto; width: 40px; height: 44px; place-items: center;
-  color: #6a0dad; background: transparent; font: 600 39px/.9 'Space Grotesk', sans-serif;
-}
-.experience .brand-mark-img { display: block; flex: 0 0 auto; width: 28px; height: 42px; max-width: none; object-fit: contain; }
-.experience .drawer-brand .drawer-mark-img { display: block; width: 26px; height: 40px; max-width: none; padding: 0; object-fit: contain; filter: none; opacity: 1; }
-.experience .brand-title { display: grid; line-height: 1; }
-.experience .brand-title strong { color: #fff; text-shadow: 0 2px 12px #100e1570; font: 650 19px/1 'Space Grotesk', sans-serif; letter-spacing: -.055em; }
-.experience .brand-title small { margin-top: 5px; color: #eee4f7; text-shadow: 0 1px 8px #100e1580; font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.experience .brand-logo-img { display: block; flex: 0 0 auto; width: 122px; height: auto; max-width: none; padding: 0; border: 0; border-radius: 0; background: transparent; object-fit: contain; }
+.experience .drawer-brand .drawer-logo-img { display: block; width: 122px; height: auto; max-width: none; padding: 0; border: 0; border-radius: 0; background: transparent; object-fit: contain; filter: none; opacity: 1; }
 .experience .drawer-brand { display: flex; align-items: center; gap: 9px; color: #261a34; }
 .experience .pillars-section, .experience .audience-section, .experience .why-section { border-top: 1px solid var(--line); }
 .experience .pillar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -1032,13 +992,14 @@ body.service-detail-open { overflow: hidden; }
 .experience .hero-origin { margin: 20px 0 0; color: #eee4f7; font-size: 11px; letter-spacing: .04em; }
 .experience .section-more { display: flex; justify-content: center; margin: 24px 0 0; }
 .experience .section-more .text-link { color: #6a0dad; font-size: 13px; font-weight: 650; }
-.experience .footer-mark { display: block; width: 34px; height: 52px; flex: 0 0 auto; object-fit: contain; filter: brightness(0) invert(1); }
+.experience .footer-logo-img { display: block; width: 150px; height: auto; flex: 0 0 auto; object-fit: contain; }
 .experience .footer-brand strong { color: #fff; }
 @media (max-width: 860px) {
   .experience .audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .experience .site-header .brand .brand-mark { width: 34px; height: 38px; font-size: 34px; }
 }
 @media (max-width: 560px) {
+  .experience .brand-logo-img { width: 108px; }
+  .experience .footer-brand { flex-direction: column; gap: 12px; }
   .experience .pillar-grid, .experience .audience-grid { grid-template-columns: 1fr; }
   .experience .audience-card { padding: 20px; }
   .experience .hero-origin { max-width: 32ch; margin-inline: auto; line-height: 1.6; }
