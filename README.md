@@ -10,6 +10,7 @@ A static website for Bytant Technologies, a Ghanaian technology and innovation c
 - `services.html` — services grouped into software, AI and automation, design, and data/security/technology.
 - `products.html` — Bytant's own products, with selected EsiVan_Lare and Mejor Updates client projects in a separate section.
 - `work.html` — client collaborations and Bytant products, filterable by work type and relevant product areas.
+- `case-esivanlare.html` and `case-mejorupdates.html` — detailed client case studies based on the live websites and their published content.
 - `contact.html` — accessible project inquiry form that prepares a WhatsApp message for review before sending.
 - `privacy.html` — website privacy information.
 
