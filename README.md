@@ -8,7 +8,7 @@ A static website for Bytant Technologies, a Ghanaian technology and innovation c
 - `about.html` — company profile, two business pillars and working values.
 - `mission-vision.html` — mission, vision and values.
 - `services.html` — services grouped into software, AI and automation, design, and data/security/technology.
-- `products.html` — GovFlow, Apomuden Triage and Crib Africa.
+- `products.html` — Bytant's own products, with selected EsiVan_Lare and Mejor Updates client projects in a separate section.
 - `work.html` — client collaborations and Bytant products, filterable by work type and relevant product areas.
 - `contact.html` — accessible project inquiry form that prepares a WhatsApp message for review before sending.
 - `privacy.html` — website privacy information.
