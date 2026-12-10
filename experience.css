@@ -294,7 +294,7 @@
   .footer-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
-  .experience .hero { grid-template-columns: 1fr; min-height: 700px; padding-top: 125px; padding-bottom: 95px; gap: 0; }
+  .experience .hero { width: calc(100% - 32px); grid-template-columns: 1fr; min-height: 700px; padding-top: 125px; padding-bottom: 95px; gap: 0; }
   .experience .hero-copy { width: 100%; padding: 0; }.experience h1 { font-size: clamp(43px, 12vw, 67px); margin-bottom: 24px; }
   .experience .hero-eyebrow { font-size: 8px; margin-bottom: 22px; }.experience .hero-lede { max-width: 350px; font-size: 14px; margin-bottom: 25px; }
   .experience .hero-actions { flex-direction: row; }.experience .hero-actions .primary-btn, .experience .hero-actions .ghost-btn { width: auto; font-size: 12px; min-height: 49px; }
@@ -986,4 +986,60 @@ body.service-detail-open { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .experience .hero::before { animation: none; transform: translateX(-50%); }
+}
+
+/* Strategic content additions: two balanced pillars, audiences, and value. */
+.experience .site-header .brand {
+  width: auto; height: auto; max-width: none; overflow: visible; gap: 10px;
+  padding: 0; border: 0; border-radius: 0; background: transparent;
+}
+.experience .brand-mark, .experience .page-brand-mark {
+  display: grid; flex: 0 0 auto; width: 40px; height: 44px; place-items: center;
+  color: #6a0dad; background: transparent; font: 600 39px/.9 'Space Grotesk', sans-serif;
+}
+.experience .brand-mark-img { display: block; flex: 0 0 auto; width: 28px; height: 42px; max-width: none; object-fit: contain; }
+.experience .drawer-brand .drawer-mark-img { display: block; width: 26px; height: 40px; max-width: none; padding: 0; object-fit: contain; filter: none; opacity: 1; }
+.experience .brand-title { display: grid; line-height: 1; }
+.experience .brand-title strong { color: #fff; text-shadow: 0 2px 12px #100e1570; font: 650 19px/1 'Space Grotesk', sans-serif; letter-spacing: -.055em; }
+.experience .brand-title small { margin-top: 5px; color: #eee4f7; text-shadow: 0 1px 8px #100e1580; font-size: 8px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.experience .drawer-brand { display: flex; align-items: center; gap: 9px; color: #261a34; }
+.experience .pillars-section, .experience .audience-section, .experience .why-section { border-top: 1px solid var(--line); }
+.experience .pillar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.experience .pillar-card, .experience .audience-card {
+  padding: clamp(24px, 3.6vw, 42px); border: 1px solid #ffffffb3; border-radius: 12px;
+  background: #ffffff8c; text-align: left;
+}
+.experience .pillar-card:last-child { background: #261a34; color: #fff; }
+.experience .pillar-card .eyebrow { display: block; margin: 0 0 32px; color: #6d28f0; font-size: 10px; }
+.experience .pillar-card:last-child .eyebrow { color: #d7b8ff; }
+.experience .pillar-card h3 { max-width: 16ch; margin: 0 0 15px; font: 550 clamp(24px, 3vw, 38px)/1.1 'Space Grotesk', sans-serif; letter-spacing: -.045em; }
+.experience .pillar-card p, .experience .audience-card p, .experience .why-item p { color: var(--muted); font-size: 13px; line-height: 1.75; }
+.experience .pillar-card:last-child p { color: #d5cbdc; }
+.experience .pillar-card .text-link { display: inline-flex; gap: 7px; margin-top: 18px; color: #6a0dad; font-size: 12px; font-weight: 650; }
+.experience .pillar-card:last-child .text-link { color: #ead9ff; }
+.experience .pillar-card .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.experience .audience-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.experience .audience-card { padding: 23px; }
+.experience .audience-card h3 { margin: 0 0 10px; font: 550 18px/1.2 'Space Grotesk', sans-serif; letter-spacing: -.03em; }
+.experience .audience-card p { margin: 0; font-size: 12px; }
+.experience .audience-link { display: inline-flex; margin-top: 12px; color: #6a0dad; font-size: 11px; font-weight: 650; text-underline-offset: 4px; }
+.experience .audience-link:hover { text-decoration: underline; }
+.experience .why-list { max-width: 860px; margin: auto; border-top: 1px solid var(--line); }
+.experience .why-item { display: grid; grid-template-columns: 52px 1fr; gap: 14px; padding: 22px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+.experience .why-item > span { color: #6a0dad; font: 500 13px 'Space Grotesk', sans-serif; }
+.experience .why-item h3 { margin: 0 0 6px; font: 550 19px 'Space Grotesk', sans-serif; letter-spacing: -.035em; }
+.experience .why-item p { max-width: 60ch; margin: 0; }
+.experience .hero-origin { margin: 20px 0 0; color: #eee4f7; font-size: 11px; letter-spacing: .04em; }
+.experience .section-more { display: flex; justify-content: center; margin: 24px 0 0; }
+.experience .section-more .text-link { color: #6a0dad; font-size: 13px; font-weight: 650; }
+.experience .footer-mark { display: block; width: 34px; height: 52px; flex: 0 0 auto; object-fit: contain; filter: brightness(0) invert(1); }
+.experience .footer-brand strong { color: #fff; }
+@media (max-width: 860px) {
+  .experience .audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .experience .site-header .brand .brand-mark { width: 34px; height: 38px; font-size: 34px; }
+}
+@media (max-width: 560px) {
+  .experience .pillar-grid, .experience .audience-grid { grid-template-columns: 1fr; }
+  .experience .audience-card { padding: 20px; }
+  .experience .hero-origin { max-width: 32ch; margin-inline: auto; line-height: 1.6; }
 }

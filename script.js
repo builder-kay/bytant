@@ -154,28 +154,40 @@ if (window.matchMedia) {
 
 const projectInquiryForm = document.getElementById("project-inquiry-form");
 if (projectInquiryForm) {
+  const requestedService = new URLSearchParams(window.location.search).get("service");
+  const serviceSelect = projectInquiryForm.elements.namedItem("projectType");
+  if (requestedService && serviceSelect) {
+    const match = [...serviceSelect.options].find(option => option.value.toLowerCase() === requestedService.toLowerCase());
+    if (match) serviceSelect.value = match.value;
+  }
   projectInquiryForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(projectInquiryForm);
     const field = name => String(data.get(name) || '').replace(/\r\n?/g, '\n').trim();
+    const optionalDetails = [
+      ["Organization", field("organization")],
+      ["WhatsApp", field("whatsapp")],
+      ["Budget range", field("budget")],
+      ["Expected timeline", field("timeline")],
+    ].filter(([, value]) => value).map(([label, value]) => `• *${label}:* ${value}`);
     const message = [
-      "*BYTANT | SERVICE INQUIRY*",
+      "*BYTANT TECHNOLOGIES | NEW INQUIRY*",
       "",
-      "Hello Bytant, I'd like to hire your team.",
+      `*Inquiry type:* ${field("inquiryType") || "Project inquiry"}`,
       "",
       "*CONTACT DETAILS*",
-      `*Person / Organization:* ${field("name")}`,
+      `*Name:* ${field("name")}`,
       `*Email / Phone:* ${field("contact")}`,
-      `*WhatsApp:* ${field("whatsapp")}`,
+      ...optionalDetails,
       "",
-      "*REQUIRED SERVICE*",
+      "*AREA OF INTEREST*",
       field("projectType"),
       "",
-      "*SERVICE REQUIREMENTS*",
+      "*PROJECT DESCRIPTION*",
       field("summary"),
-      ...(field("additionalNotes") ? ["", "*ADDITIONAL INFORMATION*", field("additionalNotes")] : []),
+      ...(field("additionalNotes") ? ["", "*ADDITIONAL CONTEXT*", field("additionalNotes")] : []),
       "",
-      "Thank you. I look forward to hearing from your team.",
+      "I would love to discuss the next steps. Thank you.",
     ].join("\n");
     openWhatsApp(message);
   });
