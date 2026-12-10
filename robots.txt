@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://teambytant.vercel.app/sitemap.xml
+Sitemap: https://www.bytant.com/sitemap.xml
