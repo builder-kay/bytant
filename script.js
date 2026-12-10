@@ -105,7 +105,7 @@ if (copyEmailBtn) {
   status.setAttribute('aria-live', 'polite');
   copyEmailBtn.insertAdjacentElement('afterend', status);
   copyEmailBtn.addEventListener('click', async () => {
-    const email = copyEmailBtn.dataset.email || 'bytanttechnologies@gmail.com';
+    const email = copyEmailBtn.dataset.email || 'support@bytant.com';
     clearTimeout(feedbackTimer);
     copyEmailBtn.disabled = true;
     copyEmailBtn.textContent = 'Copying...';
