@@ -149,9 +149,13 @@
 .experience .final-call h2 { margin: 12px auto 42px; }
 .experience .final-call .primary-btn { margin-top: 0; }
 .experience .work-with-us { display: none !important; }
-.experience .floating-whatsapp { position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 65; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 19px; border: 1px solid #ffffff; border-radius: 999px; color: #ffffff; background: #167c50; box-shadow: 0 12px 30px #21192e35; font: 700 14px 'DM Sans',sans-serif; cursor: pointer; transition: transform 200ms ease, background 200ms ease; }
-.experience .floating-whatsapp:hover { transform: translateY(-3px); background: #116640; }
-.experience.cookie-note-visible .floating-whatsapp { bottom: 190px; }
+.experience .nav-actions { display: flex; align-items: center; gap: 10px; }
+.experience .nav-chat-btn { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 9px; padding: 0 16px; border: 1px solid #ffffff8c; border-radius: 999px; background: #ffffff1c; color: #fff; font: 650 13px 'DM Sans',sans-serif; white-space: nowrap; cursor: pointer; transition: background 200ms ease, transform 200ms ease, border-color 200ms ease; }
+.experience .nav-chat-btn i { font-size: 16px; }
+.experience .nav-chat-btn:hover { transform: translateY(-2px); border-color: #ffffffd9; background: #ffffff30; }
+.experience .drawer-actions .nav-chat-btn { width: 100%; min-height: 50px; border-color: #167c50; background: #167c50; color: #fff; border-radius: 8px; }
+.experience .drawer-actions .nav-chat-btn:hover { background: #116640; }
+.experience .cookie-note { z-index: 2147483001; bottom: calc(82px + env(safe-area-inset-bottom)); }
 
 /* Reveal animation is enabled only after the script confirms observer support. */
 .experience.reveal-motion-ready .reveal:not(.is-visible) { opacity: 0; transform: translateY(16px); }
@@ -166,6 +170,7 @@
   .experience #mission .workflow-number { margin-left: 0; }
 }
 @media (max-width: 860px) {
+  .experience .site-header .nav-actions { display: none; }
   .experience .hero.section { width: 100%; max-width: none; padding-inline: 20px; }
   .experience .hero-copy { width: 100%; max-width: 680px; }
   .experience .hero h1 { width: 100%; font-size: clamp(40px, 8vw, 64px); }
@@ -201,8 +206,7 @@
   .experience .principles-set { gap: 20px; padding-right: 20px; }
   .experience .principles-set span { font-size: clamp(35px, 10vw, 48px); }
   .experience .final-call { min-height: 400px; padding-block: 72px; }
-  .experience .floating-whatsapp { right: 16px; bottom: max(18px, env(safe-area-inset-bottom)); min-height: 50px; padding-inline: 16px; }
-  .experience.cookie-note-visible .floating-whatsapp { bottom: 230px; }
+  .experience .cookie-note { bottom: calc(96px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .experience.reveal-motion-ready .reveal:not(.is-visible) { opacity: 1; transform: none; }
