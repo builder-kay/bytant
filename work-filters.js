@@ -10,7 +10,9 @@
   let suppressClickUntil = 0;
   let drag = null;
 
-  const visibleItems = () => items.filter(item => !item.hidden);
+  const visibleItems = () => rail
+    ? [...rail.children].filter(item => !item.hidden)
+    : items.filter(item => !item.hidden);
   const itemOffset = item => item.getBoundingClientRect().left - rail.getBoundingClientRect().left + rail.scrollLeft;
   function syncRailControls() {
     if (!rail) return;
@@ -95,7 +97,7 @@
       });
       buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
       if (note) note.hidden = category !== 'client';
-      if (rail) rail.scrollTo({ left: 0, behavior: 'auto' });
+      if (rail && items.some(item => item.closest('.project-slider') === rail)) rail.scrollTo({ left: 0, behavior: 'auto' });
       requestAnimationFrame(syncRailControls);
     });
   });
