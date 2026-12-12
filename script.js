@@ -13,7 +13,7 @@ function showToast(message) {
 }
 
 function openWhatsApp(message) {
-  const phone = "233507410361";
+  const phone = "233547219998";
   const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank", "noopener");
 }
