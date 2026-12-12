@@ -63,25 +63,35 @@
 .experience .service-bento .service-card .primary-btn { margin-top: auto; min-height: 46px; color: var(--color-dark); background: #eee4fc; border: 1px solid #d5c0ef; }
 .experience .service-bento .service-card .primary-btn:hover { background: #e3d2fb; }
 
-/* Product cards use full-bleed screenshots and brand-specific top accents. */
+/* Product slides use native horizontal scrolling for touch, trackpads, wheel gestures and snapping. */
 .experience .project-filters { justify-content: flex-start; margin: 34px 0 24px; max-width: none; }
 .experience .project-filters button { color: var(--color-white); background: #ffffff24; border-color: #ffffff55; font-size: 14px; }
 .experience .project-filters button:hover { color: var(--color-white); border-color: var(--color-purple-soft); background: #ffffff12; }
 .experience .project-filters button[aria-pressed="true"] { color: var(--color-white); border-color: var(--color-purple); background: var(--color-purple); }
-.experience .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.experience .product-grid .product-card { --product-accent: var(--color-purple); overflow: hidden; display: flex; flex-direction: column; min-width: 0; border: 0; border-top: 4px solid var(--product-accent); border-radius: 16px; background: #fdfbff; color: var(--color-dark); box-shadow: 0 16px 38px #09061030; transition: transform 400ms ease, box-shadow 400ms ease; }
+.experience .product-slider-controls { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin: 0 0 12px; }
+.experience .product-slide-status { color: var(--color-dark-muted); font-size: 13px; font-weight: 600; }
+.experience .product-slider-controls > div { display: flex; gap: 10px; }
+.experience .product-slider-controls > div[hidden] { display: none; }
+.experience .product-slider-controls button { min-height: 44px; padding: 0 18px; border: 1px solid #ffffff55; border-radius: 999px; color: var(--color-white); background: #ffffff12; font: 600 13px 'DM Sans',sans-serif; cursor: pointer; transition: background 180ms ease, border-color 180ms ease, color 180ms ease; }
+.experience .product-slider-controls button:hover:not(:disabled) { border-color: var(--color-purple-soft); background: #ffffff24; }
+.experience .product-slider-controls button:disabled { opacity: .45; cursor: not-allowed; }
+.experience .product-grid { display: flex; gap: 24px; overflow-x: auto; overflow-y: hidden; padding: 12px 1px 28px; scroll-snap-type: x mandatory; scroll-padding-inline: 1px; scroll-behavior: smooth; overscroll-behavior-x: contain; touch-action: pan-x pan-y pinch-zoom; cursor: grab; scrollbar-width: thin; scrollbar-color: #b69aff #ffffff18; }
+.experience .product-grid:active { cursor: grabbing; }
+.experience #products .product-grid .product-card { --product-accent: var(--color-purple); flex: 0 0 min(74%, 920px); overflow: hidden; display: flex; flex-direction: column; grid-template-columns: none; grid-template-rows: none; min-width: 0; min-height: 0; padding: 0; border: 0; border-top: 4px solid var(--product-accent); border-radius: 16px; background: #fdfbff; color: var(--color-dark); box-shadow: 0 16px 38px #09061030; scroll-snap-align: start; transition: transform 400ms ease, box-shadow 400ms ease; }
 .experience .product-card--govflow { --product-accent: #087558 !important; }
 .experience .product-card--apomuden { --product-accent: #bb5068 !important; }
 .experience .product-card--crib { --product-accent: #d78428 !important; }
-.experience .product-card--skulkid { --product-accent: var(--color-purple) !important; }
-.experience .product-grid .product-card:hover { transform: translateY(-3px) rotate(-.25deg); box-shadow: 0 22px 48px #09061050; }
-.experience .product-grid .product-shot { display: block; height: clamp(220px, 25vw, 360px); overflow: hidden; padding: 0; margin: 0; background: transparent; }
-.experience .product-grid .product-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 500ms ease; }
-.experience .product-grid .product-card:hover .product-shot img { transform: scale(1.018); }
-.experience .product-grid .product-copy { padding: 25px 28px 28px; }
+.experience #products .product-grid .product-card:hover { transform: translateY(-3px) rotate(-.25deg); box-shadow: 0 22px 48px #09061050; }
+.experience .product-grid::-webkit-scrollbar { height: 8px; }
+.experience .product-grid::-webkit-scrollbar-track { border-radius: 99px; background: #ffffff18; }
+.experience .product-grid::-webkit-scrollbar-thumb { border: 2px solid var(--color-dark); border-radius: 99px; background: #b69aff; }
+.experience #products .product-grid .product-shot { display: block; width: 100%; height: clamp(220px, 25vw, 360px); min-height: 0; overflow: hidden; padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; }
+.experience #products .product-grid .product-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; border-radius: 0; transition: transform 500ms ease; }
+.experience #products .product-grid .product-card:hover .product-shot img { transform: scale(1.018); }
+.experience #products .product-grid .product-copy { display: flex; align-items: flex-start; padding: 25px 28px 28px; gap: 0; }
 .experience .product-grid .product-copy > span { color: #51475b; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .experience .product-grid .product-copy h3 { margin: 9px 0; color: var(--color-dark); font-size: clamp(25px, 3vw, 34px); }
-.experience .product-grid .product-copy .product-outcome { min-height: 3.2em; margin: 0 0 18px; color: #544b5d; font-size: 15px; }
+.experience #products .product-grid .product-copy .product-outcome { min-height: 3.2em; margin: 0 0 18px; color: #544b5d; font-size: 15px; }
 .experience .product-grid .product-copy > a { color: #4d16c7; font-size: 14px; font-weight: 700; text-underline-offset: 4px; }
 .experience .product-grid .product-copy > a:hover { text-decoration: underline; }
 
@@ -168,9 +178,12 @@
   .experience .service-bento .service-card, .experience .service-bento .service-card:nth-child(-n+2) { grid-column: 1; }
   .experience .service-bento .service-visual, .experience .service-bento .service-card:nth-child(-n+2) .service-visual { height: 210px; }
   .experience .service-bento .service-card-copy { padding: 21px; }
-  .experience .product-grid { grid-template-columns: 1fr; gap: 18px; }
-  .experience .product-grid .product-shot { height: 250px; }
-  .experience .product-grid .product-copy { padding: 21px; }
+  .experience .product-grid { gap: 16px; padding-bottom: 22px; }
+  .experience #products .product-grid .product-card { flex-basis: 92%; }
+  .experience .product-slider-controls { margin-bottom: 8px; }
+  .experience .product-slider-controls button { min-height: 42px; padding-inline: 14px; }
+  .experience #products .product-grid .product-shot { height: 250px; }
+  .experience #products .product-grid .product-copy { padding: 21px; }
   .experience .project-filters { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; margin-block: 28px 18px; padding: 3px 2px 8px; scrollbar-width: thin; }
   .experience .project-filters button { flex: 0 0 auto; }
   .experience .audience-tabs { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding: 3px 2px 10px; }
@@ -195,7 +208,7 @@
   .experience.reveal-motion-ready .reveal:not(.is-visible) { opacity: 1; transform: none; }
   .experience.reveal-motion-ready .reveal, .experience .service-bento .service-card,
   .experience .service-bento .service-visual img, .experience .product-grid .product-card,
-  .experience .product-grid .product-shot img, .experience .floating-whatsapp { transition: none !important; }
+  .experience .product-grid .product-shot img, .experience .product-grid { scroll-behavior: auto !important; transition: none !important; }
   .experience .principles-track, .experience .brands-track { animation: none !important; }
   .experience #mission .build-workflow::after { width: 92%; }
 }

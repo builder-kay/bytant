@@ -290,18 +290,95 @@ setupActiveNavigation();
 function setupHomeInteractions() {
   const grid = document.getElementById("product-grid");
   const filterGroup = document.querySelector(".project-filters");
-  if (grid && filterGroup) {
+  const slider = document.querySelector(".product-slider");
+  if (grid && filterGroup && slider) {
     const cards = [...grid.querySelectorAll(".product-card")];
     const filters = [...filterGroup.querySelectorAll("[data-project-filter]")];
-    const filterProjects = (category) => {
-      cards.forEach((card) => {
-        const matches = category === "all" || (card.dataset.services || "").split(/\s+/).includes(category);
-        card.hidden = !matches;
-      });
-      filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.projectFilter === category)));
+    const previous = slider.querySelector(".product-slide-prev");
+    const next = slider.querySelector(".product-slide-next");
+    const status = slider.querySelector(".product-slide-status");
+    let visibleCards = cards;
+    const updateControls = () => {
+      const activeIndex = visibleCards.reduce((current, card, index) => {
+        const rect = card.getBoundingClientRect();
+        const trackRect = grid.getBoundingClientRect();
+        return current === -1 && rect.right > trackRect.left + 24 ? index : current;
+      }, -1);
+      const index = Math.max(0, activeIndex);
+      previous.disabled = visibleCards.length < 2 || grid.scrollLeft <= 24;
+      next.disabled = visibleCards.length < 2 || grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 2;
+      previous.parentElement.hidden = visibleCards.length < 2;
+      status.textContent = `Product ${index + 1} of ${visibleCards.length}`;
     };
-    filters.forEach((button) => button.addEventListener("click", () => filterProjects(button.dataset.projectFilter)));
+    const move = direction => {
+      const card = visibleCards[0];
+      if (!card) return;
+      const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+      grid.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: "smooth" });
+    };
+    const filterProjects = category => {
+      cards.forEach(card => { card.hidden = category !== "all" && !(card.dataset.services || "").split(/\s+/).includes(category); });
+      visibleCards = cards.filter(card => !card.hidden);
+      visibleCards.forEach((card, index) => {
+        card.setAttribute("aria-roledescription", "slide");
+        card.setAttribute("aria-label", `Product ${index + 1} of ${visibleCards.length}`);
+      });
+      filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.projectFilter === category)));
+      grid.scrollTo({ left: 0, behavior: "auto" });
+      updateControls();
+    };
+    previous.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
+    filters.forEach(button => button.addEventListener("click", () => filterProjects(button.dataset.projectFilter)));
+    grid.addEventListener("scroll", updateControls, { passive: true });
+    let drag = null;
+    let suppressClick = false;
+    grid.addEventListener("dragstart", event => event.preventDefault());
+    grid.addEventListener("pointerdown", event => {
+      if (event.pointerType === "touch" || event.button !== 0 || event.target.closest("a, button")) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, scrollLeft: grid.scrollLeft, moved: false };
+    });
+    grid.addEventListener("pointermove", event => {
+      if (!drag || drag.id !== event.pointerId) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { drag = null; return; }
+      if (Math.abs(dx) > 5) {
+        drag.moved = true;
+        grid.setPointerCapture(event.pointerId);
+        suppressClick = true;
+        grid.scrollLeft = drag.scrollLeft - dx;
+      }
+    });
+    const endDrag = event => {
+      if (!drag || drag.id !== event.pointerId) return;
+      if (grid.hasPointerCapture(event.pointerId)) grid.releasePointerCapture(event.pointerId);
+      drag = null;
+      if (suppressClick) setTimeout(() => { suppressClick = false; }, 0);
+    };
+    grid.addEventListener("pointerup", endDrag);
+    grid.addEventListener("pointercancel", endDrag);
+    grid.addEventListener("click", event => {
+      if (!suppressClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    }, true);
+    grid.addEventListener("keydown", event => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      move(event.key === "ArrowRight" ? 1 : -1);
+    });
+    grid.addEventListener("wheel", event => {
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      const atStart = grid.scrollLeft <= 0;
+      const atEnd = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 1;
+      if ((event.deltaY < 0 && atStart) || (event.deltaY > 0 && atEnd)) return;
+      event.preventDefault();
+      grid.scrollLeft += event.deltaY;
+    }, { passive: false });
     filterProjects("all");
+    window.addEventListener("resize", updateControls);
   }
 
   const tablist = document.querySelector(".audience-tabs[role=tablist]");
