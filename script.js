@@ -264,179 +264,75 @@ function setupActiveNavigation() {
 
 setupActiveNavigation();
 
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("is-visible");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.16 });
+// Reveal effects are progressively enhanced: content stays visible unless this observer is ready.
+(() => {
+  const home = document.body.classList.contains("experience");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (home && !reduceMotion && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px 40px 0px" });
+    document.querySelectorAll(".experience .reveal").forEach((element) => observer.observe(element));
+    document.body.classList.add("reveal-motion-ready");
+  } else if (!home && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); }
+    }), { threshold: 0.16 });
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+  }
+})();
 
-document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+function setupHomeInteractions() {
+  const grid = document.getElementById("product-grid");
+  const filterGroup = document.querySelector(".project-filters");
+  if (grid && filterGroup) {
+    const cards = [...grid.querySelectorAll(".product-card")];
+    const filters = [...filterGroup.querySelectorAll("[data-project-filter]")];
+    const filterProjects = (category) => {
+      cards.forEach((card) => {
+        const matches = category === "all" || (card.dataset.services || "").split(/\s+/).includes(category);
+        card.hidden = !matches;
+      });
+      filters.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.projectFilter === category)));
+    };
+    filters.forEach((button) => button.addEventListener("click", () => filterProjects(button.dataset.projectFilter)));
+    filterProjects("all");
+  }
 
-function setupProductCarousel() {
-  const track = document.getElementById("product-track");
-  const prev = document.getElementById("product-prev");
-  const next = document.getElementById("product-next");
-  const dotsContainer = document.getElementById("product-dots");
-  if (!track || !dotsContainer) return;
-
-  const allSlides = Array.from(track.querySelectorAll(".product-card"));
-  if (!allSlides.length) return;
-  let slides = allSlides;
-
-  let index = 0;
-
-  let dots = [];
-  function rebuildDots() {
-    dotsContainer.replaceChildren();
-    dots = slides.map((slide, slideIndex) => {
-      const dot = document.createElement('button');
-      dot.className = 'product-dot';
-      dot.type = 'button';
-      dot.setAttribute('aria-label', `Show ${slide.querySelector('h3').textContent}`);
-      dot.addEventListener('click', () => { index = slideIndex; update(); });
-      dotsContainer.appendChild(dot);
-      return dot;
+  const tablist = document.querySelector(".audience-tabs[role=tablist]");
+  if (tablist) {
+    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+    const activate = (tab, focus = false) => {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        const panel = document.getElementById(item.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !selected;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab));
+      tab.addEventListener("keydown", (event) => {
+        let next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        activate(tabs[next], true);
+      });
     });
   }
-  rebuildDots();
-
-  function update() {
-    track.style.transform = `translateX(-${index * 100}%)`;
-    allSlides.forEach(slide => {
-      const active = slide === slides[index];
-      slide.inert = !active;
-      slide.setAttribute('aria-hidden', String(!active));
-    });
-    dots.forEach((dot, dotIndex) => {
-      dot.classList.toggle("is-active", dotIndex === index);
-      dot.setAttribute("aria-current", dotIndex === index ? "true" : "false");
-    });
-  }
-
-  function move(direction) {
-    if (slides.length < 2) return;
-    index = (index + direction + slides.length) % slides.length;
-    update();
-  }
-
-  if (prev) prev.addEventListener("click", () => move(-1));
-  if (next) next.addEventListener("click", () => move(1));
-
-  const viewport = track.closest('.product-viewport');
-  setupTouchSwipe(viewport, dx => {
-    viewport.classList.add('is-dragging');
-    track.style.translate = `${Math.max(-200, Math.min(200, dx))}px 0`;
-  }, direction => {
-    viewport.classList.remove('is-dragging');
-    track.style.removeProperty('translate');
-    if (direction) move(direction);
-  });
-  let drag;
-  let suppressClick = false;
-  const resetDrag = () => {
-    drag = null;
-    viewport.classList.remove('is-dragging');
-    track.style.removeProperty('translate');
-  };
-  viewport.addEventListener('dragstart', event => event.preventDefault());
-  viewport.addEventListener('pointerdown', event => {
-    if (event.pointerType === 'touch' || event.button !== 0 || event.target.closest('button')) return;
-    suppressClick = false;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, dx: 0 };
-  });
-  viewport.addEventListener('pointermove', event => {
-    if (!drag || drag.id !== event.pointerId) return;
-    const dx = event.clientX - drag.x;
-    const dy = event.clientY - drag.y;
-    if (!viewport.classList.contains('is-dragging') && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) { resetDrag(); return; }
-    if (Math.abs(dx) > 8) {
-      viewport.classList.add('is-dragging');
-      viewport.setPointerCapture(event.pointerId);
-      suppressClick = true;
-      drag.dx = dx;
-      track.style.translate = `${Math.max(-200, Math.min(200, dx))}px 0`;
-    }
-  });
-  function endDrag(event) {
-    if (!drag || drag.id !== event.pointerId) return;
-    const dx = drag.dx;
-    resetDrag();
-    if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
-    if (event.type !== 'pointercancel' && Math.abs(dx) > 45) move(dx < 0 ? 1 : -1);
-  }
-  viewport.addEventListener('pointerup', endDrag);
-  viewport.addEventListener('pointercancel', endDrag);
-  viewport.addEventListener('lostpointercapture', endDrag);
-  viewport.addEventListener('click', event => {
-    if (!suppressClick) return;
-    event.preventDefault();
-    event.stopPropagation();
-    suppressClick = false;
-  }, true);
-  let wheelDistance = 0;
-  let wheelUsed = false;
-  let wheelTimer;
-  viewport.addEventListener('wheel', event => {
-    if (event.ctrlKey) return;
-    const delta = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
-    if (!delta || (!event.shiftKey && Math.abs(event.deltaY) >= Math.abs(delta))) return;
-    event.preventDefault();
-    clearTimeout(wheelTimer);
-    wheelTimer = setTimeout(() => { wheelDistance = 0; wheelUsed = false; }, 180);
-    if (wheelUsed) return;
-    wheelDistance += delta * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientWidth : 1);
-    if (Math.abs(wheelDistance) >= 45) {
-      move(wheelDistance > 0 ? 1 : -1);
-      wheelUsed = true;
-    }
-  }, { passive: false });
-
-  const filterGroup = document.querySelector('.project-filters');
-  const filters = [...document.querySelectorAll('[data-project-filter]')];
-  const empty = document.querySelector('.project-empty');
-  const clientNote = document.querySelector('.client-work-note');
-  const carousel = track.closest('.product-carousel');
-  function filterProjects(category) {
-    resetDrag();
-    wheelDistance = 0;
-    wheelUsed = false;
-    clearTimeout(wheelTimer);
-    slides = allSlides.filter(slide => category === 'all' || (category === 'client' ? slide.dataset.projectType === 'client' : (slide.dataset.services || '').split(' ').includes(category)));
-    if (clientNote) clientNote.hidden = category !== 'client';
-    allSlides.forEach(slide => { slide.hidden = !slides.includes(slide); });
-    index = 0;
-    rebuildDots();
-    carousel.hidden = slides.length === 0;
-    if (empty) empty.hidden = slides.length !== 0;
-    if (prev) prev.hidden = slides.length < 2;
-    if (next) next.hidden = slides.length < 2;
-    dotsContainer.hidden = slides.length < 2;
-    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.projectFilter === category)));
-    update();
-  }
-  filters.forEach(button => button.addEventListener('click', () => filterProjects(button.dataset.projectFilter)));
-  if (filterGroup) filterGroup.hidden = false;
-  filterProjects('all');
 }
-
-setupProductCarousel();
-
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Tab') return;
-  const activeDialog = document.querySelector('.modal:not(.hidden)') || document.querySelector('.mobile-drawer.is-open');
-  if (!activeDialog) return;
-  const focusable = Array.from(activeDialog.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]')).filter(el => !el.disabled && el.getClientRects().length);
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-  if (event.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) {
-    event.preventDefault(); last?.focus();
-  } else if (!event.shiftKey && (document.activeElement === last || !activeDialog.contains(document.activeElement))) {
-    event.preventDefault(); first?.focus();
-  }
-});
+setupHomeInteractions();
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape") return;

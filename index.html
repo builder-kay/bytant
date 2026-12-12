@@ -47,6 +47,7 @@
   <link rel="stylesheet" href="cookie-note.css">
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="readability.css">
+  <link rel="stylesheet" href="homepage-ui.css">
 </head>
 
 <body class="experience">
@@ -204,45 +205,31 @@
         </div>
       </div>
 
-      <div class="service-slider" role="region" aria-roledescription="carousel" aria-label="Our services" tabindex="0">
-        <div class="service-deck">
-          <article class="service-card" data-service="0" role="group" aria-roledescription="slide" aria-label="1 of 6">
+      <div class="service-bento reveal" role="region" aria-label="Our services">
+          <article class="service-card">
             <div class="service-visual service-visual--web" aria-hidden="true"><img src="assets/img/services/web.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></div>
             <div class="service-card-copy"><span class="service-category">OUR SERVICES / 01</span><h3>Web &amp; Mobile Products</h3><p>Websites and apps built around everyday needs.</p><span class="service-tags">Websites / Apps / Platforms</span><button class="primary-btn" type="button" data-service-detail="web" aria-haspopup="dialog" aria-controls="service-details">View service details</button></div>
           </article>
-          <article class="service-card" data-service="1" role="group" aria-roledescription="slide" aria-label="2 of 6">
+          <article class="service-card">
             <div class="service-visual service-visual--ai" aria-hidden="true"><img src="assets/img/services/ai.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></div>
             <div class="service-card-copy"><span class="service-category">OUR SERVICES / 02</span><h3>AI Solutions</h3><p>Practical AI for smarter services and simpler workflows.</p><span class="service-tags">Automation / Assistants / Workflows</span><button class="primary-btn" type="button" data-service-detail="ai" aria-haspopup="dialog" aria-controls="service-details">View service details</button></div>
           </article>
-          <article class="service-card" data-service="2" role="group" aria-roledescription="slide" aria-label="3 of 6">
+          <article class="service-card">
             <div class="service-visual service-visual--data" aria-hidden="true"><img src="assets/img/services/data.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></div>
             <div class="service-card-copy"><span class="service-category">OUR SERVICES / 03</span><h3>Data Science</h3><p>Turn data into clear decisions and useful forecasts.</p><span class="service-tags">Analytics / Forecasting / Insights</span><button class="primary-btn" type="button" data-service-detail="data" aria-haspopup="dialog" aria-controls="service-details">View service details</button></div>
           </article>
-          <article class="service-card" data-service="3" role="group" aria-roledescription="slide" aria-label="4 of 6">
+          <article class="service-card">
             <div class="service-visual service-visual--security" aria-hidden="true"><img src="assets/img/services/security.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></div>
             <div class="service-card-copy"><span class="service-category">OUR SERVICES / 04</span><h3>Cybersecurity</h3><p>Protect your people, platforms, and business.</p><span class="service-tags">Security / Privacy / Resilience</span><button class="primary-btn" type="button" data-service-detail="security" aria-haspopup="dialog" aria-controls="service-details">View service details</button></div>
           </article>
-          <article class="service-card" data-service="4" role="group" aria-roledescription="slide" aria-label="5 of 6">
+          <article class="service-card">
             <div class="service-visual service-visual--design" aria-hidden="true"><img src="assets/img/services/design.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></div>
             <div class="service-card-copy"><span class="service-category">OUR SERVICES / 05</span><h3>UI/UX &amp; Product Design</h3><p>Clear, accessible experiences grounded in user research.</p><span class="service-tags">Research / Prototypes / Experiences</span><button class="primary-btn" type="button" data-service-detail="design" aria-haspopup="dialog" aria-controls="service-details">View service details</button></div>
           </article>
-          <article class="service-card" data-service="5" role="group" aria-roledescription="slide" aria-label="6 of 6">
+          <article class="service-card">
             <div class="service-visual service-visual--graphic" aria-hidden="true"><img src="assets/img/services/graphic.jpg" alt="" width="900" height="600" loading="lazy" decoding="async"></div>
             <div class="service-card-copy"><span class="service-category">OUR SERVICES / 06</span><h3>Graphic Design</h3><p>Visual identities and creative assets that make ideas stand out.</p><span class="service-tags">Identity / Campaigns / Creative</span><button class="primary-btn" type="button" data-service-detail="graphic" aria-haspopup="dialog" aria-controls="service-details">View service details</button></div>
           </article>
-        </div>
-        <div class="service-controls" hidden><button type="button" data-service-prev>Previous</button><button type="button" data-service-next>Next</button></div>
-        <div class="service-pagination" aria-label="Choose a service" hidden></div>
-      </div>
-
-      <div class="work-with-us reveal" aria-labelledby="project-call-title">
-        <div class="project-call-art" aria-hidden="true"><span></span><span></span><span></span></div>
-        <div class="project-call-content">
-          <p class="eyebrow"><span class="project-call-dot" aria-hidden="true"></span> Work with us</p>
-          <h3 id="project-call-title">Your next idea.<br><em>Built with Bytant.</em></h3>
-          <p class="project-call-description">Tell us what you're trying to achieve. Let's explore how we can build it together.</p>
-          <a class="primary-btn project-call-button" href="contact.html">Start a project</a>
-        </div>
       </div>
 
     </section>
@@ -253,74 +240,56 @@
         <h2>Products built to <em>solve.</em></h2>
         <p>Meet the digital products we're developing to make useful technology more accessible.</p>
       </div>
-      <div class="project-filters" role="group" aria-label="Filter products by area" hidden>
-        <button type="button" data-project-filter="all" aria-pressed="true">All products</button>
+      <div class="project-filters" role="group" aria-label="Filter products by area">
+        <button type="button" data-project-filter="all" aria-pressed="true">All</button>
         <button type="button" data-project-filter="government" aria-pressed="false">Public services</button>
         <button type="button" data-project-filter="health" aria-pressed="false">Health guidance</button>
         <button type="button" data-project-filter="creative" aria-pressed="false">Creative tools</button>
+        <button type="button" data-project-filter="education" aria-pressed="false">Education</button>
       </div>
-      <div class="product-carousel reveal" aria-label="Bytant products">
-        <div class="carousel-shell">
-          <button class="carousel-control" id="product-prev" type="button" aria-label="Previous project">
-            <span>Prev</span>
-          </button>
-          <div class="product-viewport">
-            <div class="product-track" id="product-track">
-              <article class="product-card" data-services="government">
-                <a class="product-shot" href="https://govflowgh.vercel.app/" target="_blank" rel="noopener">
-                  <img loading="lazy" decoding="async" src="assets/img/products/govflow.webp" alt="Screenshot of the GovFlow homepage">
-                </a>
-                <div class="product-copy">
-                  <span>Government services</span>
-                  <h3>GovFlow</h3>
-                  <p class="product-outcome">Clear roadmaps for government services in Ghana.</p>
-                  <a href="https://govflowgh.vercel.app/" target="_blank" rel="noopener">Visit homepage</a>
-                </div>
-              </article>
-              <article class="product-card" data-services="health">
-                <a class="product-shot" href="https://apomudentriage.help/" target="_blank" rel="noopener">
-                  <img loading="lazy" decoding="async" src="assets/img/products/apomuden-triage.webp" alt="Screenshot of the Apomuden Triage homepage">
-                </a>
-                <div class="product-copy">
-                  <span>Health guidance</span>
-                  <h3>Apomuden Triage</h3>
-                  <p class="product-outcome">Symptom urgency checks and care guidance for Ghana and West Africa.</p>
-                  <a href="https://apomudentriage.help/" target="_blank" rel="noopener">Visit homepage</a>
-                </div>
-              </article>
-              <article class="product-card" data-services="creative">
-                <a class="product-shot" href="https://cribafrica.space/" target="_blank" rel="noopener">
-                  <img loading="lazy" decoding="async" src="assets/img/products/crib-africa.webp" alt="Screenshot of the Crib Africa homepage">
-                </a>
-                <div class="product-copy">
-                  <span>Creative marketplace</span>
-                  <h3>Crib Africa</h3>
-                  <p class="product-outcome">Editable templates and assets from African creators.</p>
-                  <a href="https://cribafrica.space/" target="_blank" rel="noopener">Visit homepage</a>
-                </div>
-              </article>
-            </div>
-          </div>
-          <button class="carousel-control" id="product-next" type="button" aria-label="Next project">
-            <span>Next</span>
-          </button>
-        </div>
-        <div class="product-dots" id="product-dots" aria-label="Product carousel pagination"></div>
+      <div class="product-grid reveal" id="product-grid" role="region" aria-label="Bytant products">
+        <article class="product-card product-card--govflow" data-services="government">
+          <a class="product-shot" href="https://govflowgh.vercel.app/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/img/products/govflow.webp" alt="Screenshot of the GovFlow homepage"></a>
+          <div class="product-copy"><span>Government services</span><h3>GovFlow</h3><p class="product-outcome">Clear roadmaps for government services in Ghana.</p><a href="https://govflowgh.vercel.app/" target="_blank" rel="noopener">Visit homepage</a></div>
+        </article>
+        <article class="product-card product-card--apomuden" data-services="health">
+          <a class="product-shot" href="https://apomudentriage.help/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/img/products/apomuden-triage.webp" alt="Screenshot of the Apomuden Triage homepage"></a>
+          <div class="product-copy"><span>Health guidance</span><h3>Apomuden Triage</h3><p class="product-outcome">Symptom urgency checks and care guidance for Ghana and West Africa.</p><a href="https://apomudentriage.help/" target="_blank" rel="noopener">Visit homepage</a></div>
+        </article>
+        <article class="product-card product-card--crib" data-services="creative">
+          <a class="product-shot" href="https://cribafrica.space/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/img/products/crib-africa.webp" alt="Screenshot of the Crib Africa homepage"></a>
+          <div class="product-copy"><span>Creative marketplace</span><h3>Crib Africa</h3><p class="product-outcome">Editable templates and assets from African creators.</p><a href="https://cribafrica.space/" target="_blank" rel="noopener">Visit homepage</a></div>
+        </article>
+        <article class="product-card product-card--skulkid" data-services="education">
+          <!-- TODO: Replace the placeholder artwork and URL when SkulKid assets are ready. -->
+          <a class="product-shot" href="https://example.com/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/img/products/skulkid-placeholder.svg" alt="SkulKid education platform placeholder artwork"></a>
+          <div class="product-copy"><span>Education</span><h3>SkulKid</h3><p class="product-outcome">A school-centered digital learning platform for primary education in Ghana.</p><a href="https://example.com/" target="_blank" rel="noopener">Explore SkulKid</a></div>
+        </article>
       </div>
-      <p class="section-more"><a class="text-link" href="products.html">Discover all our products <span aria-hidden="true">→</span></a></p>
+      <p class="section-more"><a class="text-link" href="products.html">Discover all our products <span aria-hidden="true">&#8594;</span></a></p>
     </section>
 
     <section class="section audience-section" aria-labelledby="audience-title">
       <div class="section-heading reveal"><p class="eyebrow">Who we work with</p><h2 id="audience-title">Different people.<br><em>Shared ambition.</em></h2><p>We shape the work around your goals, context and the people your technology needs to serve.</p></div>
-      <div class="audience-grid">
-        <article class="audience-card reveal"><h3>Businesses &amp; SMEs</h3><p>Technology to support growth, operations and customer experiences.</p><a class="audience-link" href="contact.html?service=Custom%20software">Discuss a project</a></article>
-        <article class="audience-card reveal"><h3>Startups &amp; founders</h3><p>Product design, prototyping and engineering to move ideas into the world.</p><a class="audience-link" href="contact.html?service=UI%2FUX%20or%20product%20design">Shape your product</a></article>
-        <article class="audience-card reveal"><h3>Corporations &amp; established companies</h3><p>Custom technology, automation and digital transformation support.</p><a class="audience-link" href="contact.html?service=AI%20solution">Explore a solution</a></article>
-        <article class="audience-card reveal"><h3>NGOs &amp; nonprofits</h3><p>Digital platforms and tools shaped around programs and communities.</p><a class="audience-link" href="contact.html?service=Website%20or%20web%20application">Discuss your needs</a></article>
-        <article class="audience-card reveal"><h3>Educational institutions</h3><p>Digital learning experiences and systems for education.</p><a class="audience-link" href="contact.html?service=Website%20or%20web%20application">Discuss a platform</a></article>
-        <article class="audience-card reveal"><h3>Government &amp; public institutions</h3><p>User-centered technology for accessible public services.</p><a class="audience-link" href="contact.html?service=Technology%20consulting">Talk through a challenge</a></article>
-        <article class="audience-card reveal"><h3>Individuals &amp; professionals</h3><p>Websites, creative work and technology to bring personal ideas to life.</p><a class="audience-link" href="contact.html?service=Brand%20identity%20or%20graphic%20design">Bring your idea to life</a></article>
-        <article class="audience-card reveal"><h3>International organizations</h3><p>Technology partnerships shaped around local context and cross-border needs.</p><a class="audience-link" href="contact.html?service=Technology%20consulting">Start a conversation</a></article>
+      <div class="audience-selector reveal">
+        <div class="audience-tabs" role="tablist" aria-label="I&#8217;m a&#8230;">
+          <button id="audience-tab-business" role="tab" aria-selected="true" aria-controls="audience-panel-business" tabindex="0">Business</button>
+          <button id="audience-tab-startup" role="tab" aria-selected="false" aria-controls="audience-panel-startup" tabindex="-1">Startup</button>
+          <button id="audience-tab-corporation" role="tab" aria-selected="false" aria-controls="audience-panel-corporation" tabindex="-1">Corporation</button>
+          <button id="audience-tab-ngo" role="tab" aria-selected="false" aria-controls="audience-panel-ngo" tabindex="-1">NGO</button>
+          <button id="audience-tab-school" role="tab" aria-selected="false" aria-controls="audience-panel-school" tabindex="-1">School</button>
+          <button id="audience-tab-government" role="tab" aria-selected="false" aria-controls="audience-panel-government" tabindex="-1">Government</button>
+          <button id="audience-tab-individual" role="tab" aria-selected="false" aria-controls="audience-panel-individual" tabindex="-1">Individual</button>
+          <button id="audience-tab-international" role="tab" aria-selected="false" aria-controls="audience-panel-international" tabindex="-1">International org</button>
+        </div>
+        <article class="audience-panel" id="audience-panel-business" role="tabpanel" aria-labelledby="audience-tab-business" tabindex="0"><p class="eyebrow">Businesses &amp; SMEs</p><p>Technology to support growth, operations and customer experiences.</p><a class="audience-link" href="contact.html?service=Custom%20software">Discuss a project</a></article>
+        <article class="audience-panel" id="audience-panel-startup" role="tabpanel" aria-labelledby="audience-tab-startup" tabindex="0" hidden><p class="eyebrow">Startups &amp; founders</p><p>Product design, prototyping and engineering to move ideas into the world.</p><a class="audience-link" href="contact.html?service=UI%2FUX%20or%20product%20design">Shape your product</a></article>
+        <article class="audience-panel" id="audience-panel-corporation" role="tabpanel" aria-labelledby="audience-tab-corporation" tabindex="0" hidden><p class="eyebrow">Corporations &amp; established companies</p><p>Custom technology, automation and digital transformation support.</p><a class="audience-link" href="contact.html?service=AI%20solution">Explore a solution</a></article>
+        <article class="audience-panel" id="audience-panel-ngo" role="tabpanel" aria-labelledby="audience-tab-ngo" tabindex="0" hidden><p class="eyebrow">NGOs &amp; nonprofits</p><p>Digital platforms and tools shaped around programs and communities.</p><a class="audience-link" href="contact.html?service=Website%20or%20web%20application">Discuss your needs</a></article>
+        <article class="audience-panel" id="audience-panel-school" role="tabpanel" aria-labelledby="audience-tab-school" tabindex="0" hidden><p class="eyebrow">Educational institutions</p><p>Digital learning experiences and systems for education.</p><a class="audience-link" href="contact.html?service=Website%20or%20web%20application">Discuss a platform</a></article>
+        <article class="audience-panel" id="audience-panel-government" role="tabpanel" aria-labelledby="audience-tab-government" tabindex="0" hidden><p class="eyebrow">Government &amp; public institutions</p><p>User-centered technology for accessible public services.</p><a class="audience-link" href="contact.html?service=Technology%20consulting">Talk through a challenge</a></article>
+        <article class="audience-panel" id="audience-panel-individual" role="tabpanel" aria-labelledby="audience-tab-individual" tabindex="0" hidden><p class="eyebrow">Individuals &amp; professionals</p><p>Websites, creative work and technology to bring personal ideas to life.</p><a class="audience-link" href="contact.html?service=Brand%20identity%20or%20graphic%20design">Bring your idea to life</a></article>
+        <article class="audience-panel" id="audience-panel-international" role="tabpanel" aria-labelledby="audience-tab-international" tabindex="0" hidden><p class="eyebrow">International organizations</p><p>Technology partnerships shaped around local context and cross-border needs.</p><a class="audience-link" href="contact.html?service=Technology%20consulting">Start a conversation</a></article>
       </div>
     </section>
 
@@ -340,9 +309,10 @@
         <h2 id="impact-title">Growing reach.<br><em>Grounded impact.</em></h2>
       </div>
       <div class="impact-grid reveal" aria-label="Bytant impact figures">
-        <article><strong class="impact-count" data-count="3">3</strong><span>Impacted Sectors</span></article>
-        <article><strong class="impact-count" data-count="3">3</strong><span>Global Presence</span></article>
-        <article><strong class="impact-count" data-count="5" data-suffix="+">5+</strong><span>Local Partners</span></article>
+        <!-- Add approved real figures to data-count-target when available; do not publish estimates. -->
+        <article><strong class="impact-count" data-count-target="">[X]</strong><span>Products shipped</span></article>
+        <article><strong class="impact-count" data-count-target="">[X]</strong><span>Clients served</span></article>
+        <article><strong class="impact-count" data-count-target="">[X]</strong><span>Users reached</span></article>
       </div>
     </section>
 
@@ -361,8 +331,8 @@
         <li class="workflow-step reveal"><span class="workflow-number">04</span><div class="workflow-node"><i class="fa-solid fa-seedling" aria-hidden="true"></i><span class="workflow-label">Improve</span><h3>Keep making it better</h3><p>Learn from real use and refine what makes a difference.</p><span class="workflow-output">The outcome: the next iteration</span></div></li>
       </ol>
       <p class="workflow-loop">Every launch brings new learning. We take it into the next cycle.</p>
-      <div class="working-principles reveal" aria-label="Bytant working principles">
-        <span>Build first</span><span>User first</span><span>Integrity always</span><span>Team above ego</span><span>Learn relentlessly</span>
+      <div class="principles-marquee reveal" aria-label="Bytant working principles">
+        <div class="principles-track"><div class="principles-set"><span>Build first</span><i aria-hidden="true"></i><span>User first</span><i aria-hidden="true"></i><span>Integrity always</span><i aria-hidden="true"></i><span>Team above ego</span><i aria-hidden="true"></i><span>Learn relentlessly</span><i aria-hidden="true"></i></div><div class="principles-set" aria-hidden="true"><span>Build first</span><i></i><span>User first</span><i></i><span>Integrity always</span><i></i><span>Team above ego</span><i></i><span>Learn relentlessly</span><i></i></div></div>
       </div>
     </section>
 
@@ -389,6 +359,8 @@
       <a class="primary-btn project-call-button" href="contact.html">Let's talk</a>
     </section>
   </main>
+
+  <button class="floating-whatsapp" type="button" data-open-contact aria-label="Open WhatsApp project inquiry"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Chat with us</span></button>
 
   <footer class="site-footer">
     <div class="footer-main">
@@ -435,10 +407,8 @@
     <div class="service-detail-content"></div>
     <div class="service-detail-footer"><span>Have a project in mind?</span><button class="primary-btn project-call-button" type="button" data-inquire-service>Let's talk</button></div>
   </dialog>
-  <script src="touch-swipe.js" defer></script>
   <script src="script.js" defer></script>
   <script src="service-details.js" defer></script>
-  <script src="service-slider.js" defer></script>
   <script src="experience.js" defer></script>
   <script src="page-motion.js" defer></script>
   <script src="byte-peek.js" defer></script>
