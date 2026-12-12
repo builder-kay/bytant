@@ -1,0 +1,192 @@
+/* About page: one editorial story, a clear two-path split, and a considered values grid. */
+body:has(.about-values-grid) .page-header {
+  border-color: #ffffffd9;
+  background: #fffaf3c7;
+  box-shadow: 0 10px 34px #21192e14, inset 0 1px 0 #ffffffd9;
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+body:has(.about-values-grid) .page-nav {
+  gap: clamp(3px, .55vw, 9px);
+  font-size: 14px;
+}
+body:has(.about-values-grid) .page-nav a {
+  padding: 10px clamp(7px, .9vw, 14px);
+  border: 0;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: color .2s ease, background .2s ease;
+}
+body:has(.about-values-grid) .page-nav a:hover { background: #6d28f012; }
+body:has(.about-values-grid) .page-nav a[aria-current="page"] { background: #6d28f01a; color: #5520c6; }
+body:has(.about-values-grid) .page-header > .page-cta {
+  min-height: 48px;
+  border-radius: 12px;
+  background: var(--brand-gold);
+  color: var(--brand-aubergine);
+  white-space: nowrap;
+}
+body:has(.about-values-grid) .page-header > .page-cta:hover { background: #ffc957; }
+body:has(.about-values-grid) .page-hero {
+  width: min(1050px, calc(100% - 48px));
+  padding-block: clamp(92px, 12vw, 154px) clamp(76px, 9vw, 112px);
+}
+body:has(.about-values-grid) .page-hero .page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-bottom: 24px;
+  padding: 7px 13px;
+  border: 1px solid #6d28f02a;
+  border-radius: 999px;
+  background: #ffffff5c;
+  letter-spacing: .16em;
+}
+body:has(.about-values-grid) .page-hero h1 {
+  font-size: clamp(56px, 8.4vw, 102px);
+  line-height: .98;
+  letter-spacing: -.075em;
+}
+body:has(.about-values-grid) .page-hero-copy { max-width: 67ch; margin-top: 26px; }
+body:has(.about-values-grid) .page-actions { gap: 14px; margin-top: 34px; }
+
+body:has(.about-values-grid) main > .page-section:has(.about-team-image),
+body:has(.about-values-grid) main > .page-section:has(.about-values-grid) {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: 0;
+  padding: clamp(76px, 9vw, 116px) max(24px, calc((100vw - 1180px) / 2));
+  background:
+    radial-gradient(ellipse at 84% 8%, #64408042, transparent 34rem),
+    var(--brand-aubergine);
+  color: #fff;
+}
+body:has(.about-values-grid) .page-section:has(.about-team-image) .page-section-heading,
+body:has(.about-values-grid) .page-section:has(.about-values-grid) .page-section-heading { margin-bottom: 38px; }
+body:has(.about-values-grid) .page-section:has(.about-team-image) .page-section-heading h2,
+body:has(.about-values-grid) .page-section:has(.about-values-grid) .page-section-heading h2 { color: #fff; }
+body:has(.about-values-grid) .page-section:has(.about-team-image) .page-section-heading h2 em,
+body:has(.about-values-grid) .page-section:has(.about-team-image) .page-eyebrow,
+body:has(.about-values-grid) .page-section:has(.about-values-grid) .page-section-heading h2 em { color: var(--brand-gold); }
+body:has(.about-values-grid) .page-section:has(.about-team-image) .page-section-lede { color: #e7deef; }
+body:has(.about-values-grid) .about-team-image {
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #ffffff42;
+  border-radius: 22px;
+  background: #30263b;
+  box-shadow: 0 28px 70px #100b182e;
+}
+body:has(.about-values-grid) .about-team-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.15 / 1;
+  object-fit: cover;
+  object-position: center 45%;
+}
+body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid {
+  max-width: 1180px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-inline: auto;
+}
+body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid .page-card {
+  min-height: 210px;
+  padding: 25px;
+  border: 1px solid #ffffffd0;
+  border-top: 3px solid #8856c7;
+  border-radius: 17px;
+  background: #fffaf3;
+  color: var(--brand-aubergine);
+  box-shadow: 0 18px 45px #100b181c;
+}
+body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid .page-card-label { color: #604b73; }
+body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid h3 { color: var(--brand-aubergine); }
+body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid p { color: #51475e; }
+body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid .page-card:nth-child(3n + 2) { border-top-color: #6d28f0; }
+body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid .page-card:nth-child(3n) { border-top-color: #228e9a; }
+
+body:has(.about-values-grid) main > .page-section:nth-of-type(3) {
+  padding-block: clamp(76px, 9vw, 116px);
+  background: #f5effb;
+}
+body:has(.about-values-grid) .page-section:nth-of-type(3) .pillar-page-grid {
+  max-width: 1180px;
+  gap: 18px;
+  margin: 42px auto 0;
+}
+body:has(.about-values-grid) .pillar-page-card {
+  min-height: 420px;
+  padding: clamp(28px, 4vw, 52px);
+  border: 1px solid #ffffffd0;
+  border-radius: 22px;
+  background: #fffaf3;
+  box-shadow: 0 22px 60px #21192e10;
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+body:has(.about-values-grid) .pillar-page-card:hover { transform: translateY(-4px); box-shadow: 0 28px 70px #21192e1a; }
+body:has(.about-values-grid) .pillar-page-card .page-card-label { color: #5c26c5; }
+body:has(.about-values-grid) .pillar-page-card h2 { margin-bottom: 16px; color: var(--brand-aubergine); }
+body:has(.about-values-grid) .pillar-page-card p { color: #51475e; }
+body:has(.about-values-grid) .pillar-page-card .page-card-link { margin-top: 22px; }
+body:has(.about-values-grid) .pillar-page-card:nth-child(2) {
+  border-color: #ffffff45;
+  background:
+    radial-gradient(ellipse at 80% 5%, #9c64c950, transparent 25rem),
+    var(--brand-aubergine);
+  color: #fff;
+}
+body:has(.about-values-grid) .pillar-page-card:nth-child(2) .page-card-label { color: #dec8f2; }
+body:has(.about-values-grid) .pillar-page-card:nth-child(2) h2,
+body:has(.about-values-grid) .pillar-page-card:nth-child(2) p { color: #fff; }
+body:has(.about-values-grid) .pillar-page-card:nth-child(2) .page-card-link { color: #dfc7ff; }
+
+body:has(.about-values-grid) main > .page-section:last-of-type {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: 0;
+  padding: clamp(78px, 9vw, 116px) 24px;
+  background: #f5effb;
+}
+body:has(.about-values-grid) main > .page-section:last-of-type .page-section-heading { max-width: 850px; }
+body:has(.about-values-grid) main > .page-section:last-of-type .page-button { background: var(--brand-gold); color: var(--brand-aubergine); }
+
+@media (max-width: 1020px) {
+  body:has(.about-values-grid) .page-header { min-height: 68px; width: calc(100% - 32px); padding: 8px 12px; }
+  body:has(.about-values-grid) .page-header > .page-nav,
+  body:has(.about-values-grid) .page-header > .page-cta { display: none; }
+  body:has(.about-values-grid) .page-menu { display: block; margin-left: auto; }
+  body:has(.about-values-grid) .page-menu summary {
+    width: 46px; height: 46px; border-color: #ffffffdc; border-radius: 13px; background: #fffaf3b8;
+  }
+  body:has(.about-values-grid) .page-menu[open] nav {
+    border: 1px solid #ffffffd9;
+    border-radius: 18px;
+    background: #fffaf3f2;
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+  }
+  body:has(.about-values-grid) .page-menu nav a[aria-current="page"] { background: #6d28f014; color: #5520c6; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid .page-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  body:has(.about-values-grid) main > .page-section:has(.about-team-image),
+  body:has(.about-values-grid) main > .page-section:has(.about-values-grid) { padding-inline: 18px; }
+  body:has(.about-values-grid) .about-team-image { border-radius: 16px; }
+  body:has(.about-values-grid) .about-team-image img { aspect-ratio: 4 / 3; }
+  body:has(.about-values-grid) .page-section:nth-of-type(3) { padding-inline: 18px; }
+  body:has(.about-values-grid) .page-section:nth-of-type(3) .pillar-page-grid { grid-template-columns: 1fr; margin-top: 30px; }
+  body:has(.about-values-grid) .pillar-page-card { min-height: 340px; padding: 28px; }
+  body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid { grid-template-columns: 1fr; }
+  body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid .page-card:last-child { grid-column: auto; }
+  body:has(.about-values-grid) main > .page-section:last-of-type { padding-inline: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(.about-values-grid) * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
