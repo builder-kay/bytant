@@ -190,3 +190,25 @@ body:has(.about-values-grid) main > .page-section:last-of-type .page-button { ba
 @media (prefers-reduced-motion: reduce) {
   body:has(.about-values-grid) * { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Founder portrait and founder story refinements. */
+body:has(.about-values-grid) .about-team-image img { aspect-ratio: 16 / 9; object-position: center; }
+body:has(.about-values-grid) .about-team-image figcaption {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px 22px; border-top: 1px solid #ffffff24; background: #2b2035;
+  color: #eee6f5; font-size: 14px; line-height: 1.5;
+}
+body:has(.about-values-grid) .about-team-image figcaption a {
+  display: inline-flex; align-items: center; gap: 8px; color: #f2b33d;
+  font-weight: 700; white-space: nowrap;
+}
+body:has(.about-values-grid) .about-team-image figcaption a:hover { color: #ffd16e; }
+body:has(.about-values-grid) .page-section:nth-of-type(3) .pillar-page-grid {
+  max-width: 920px; grid-template-columns: 1fr;
+}
+body:has(.about-values-grid) .pillar-page-card { min-height: 300px; background: #fff; }
+body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid .page-card { background: #fff; }
+@media (max-width: 760px) {
+  body:has(.about-values-grid) .about-team-image img { aspect-ratio: 16 / 9; }
+  body:has(.about-values-grid) .about-team-image figcaption { align-items: flex-start; flex-direction: column; padding: 16px 18px; }
+}
