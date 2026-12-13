@@ -232,3 +232,14 @@
 .experience .site-header .nav-links a { color: #ffffff; text-shadow: 0 1px 8px #00000075; }
 .experience .site-header .nav-links a:hover, .experience .site-header .nav-links a.is-active { color: var(--color-purple-soft); }
 .experience .brands-marquee:hover .brand-set > i { color: var(--color-purple); }
+
+
+/* Mobile composition keeps all four teammates in frame instead of center-cropping the wide group portrait. */
+@media (max-width: 860px) {
+  .experience .hero::before {
+    background:
+      linear-gradient(180deg, #100e15b8 0%, #100e157d 42%, #100e1566 100%),
+      linear-gradient(90deg, #100e1545, #100e1545),
+      url('assets/img/bytant-team-portrait-mobile.webp') center / cover no-repeat;
+  }
+}
