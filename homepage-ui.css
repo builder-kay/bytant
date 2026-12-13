@@ -188,6 +188,7 @@
 }
 @media (max-width: 700px) {
   .experience .section { width: min(600px, calc(100% - 40px)); padding-block: 72px; }
+  .experience .hero.section { padding-top: 98px; padding-bottom: 72px; }
   .experience .service-bento { grid-template-columns: 1fr; gap: 14px; margin-top: 34px; }
   .experience .service-bento .service-card, .experience .service-bento .service-card:nth-child(-n+2) { grid-column: 1; }
   .experience .service-bento .service-visual, .experience .service-bento .service-card:nth-child(-n+2) .service-visual { height: 210px; }
