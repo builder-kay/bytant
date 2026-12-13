@@ -961,7 +961,12 @@ body.service-detail-open { overflow: hidden; }
   width: auto; height: auto; max-width: none; overflow: visible; gap: 10px;
   padding: 0; border: 0; border-radius: 0; background: transparent;
 }
-.experience .brand-logo-img { display: block; flex: 0 0 auto; width: 122px; height: auto; max-width: none; padding: 0; border: 0; border-radius: 0; background: transparent; object-fit: contain; }
+.experience .brand-logo-frame { position: relative; display: block; flex: 0 0 148px; width: 148px; height: 74px; }
+.experience .brand-logo-img { display: block; width: 122px; height: auto; max-width: none; padding: 0; border: 0; border-radius: 0; background: transparent; object-fit: contain; }
+.experience .brand-logo-static { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); transition: opacity 180ms ease; }
+.experience .brand-logo-motion { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; object-fit: contain; pointer-events: none; transition: opacity 220ms ease; }
+.experience .brand-logo-frame.is-motion-ready .brand-logo-static { opacity: 0; }
+.experience .brand-logo-frame.is-motion-ready .brand-logo-motion { opacity: 1; }
 .experience .drawer-brand .drawer-logo-img { display: block; width: 122px; height: auto; max-width: none; padding: 0; border: 0; border-radius: 0; background: transparent; object-fit: contain; filter: none; opacity: 1; }
 .experience .drawer-brand { display: flex; align-items: center; gap: 9px; color: #261a34; }
 .experience .pillars-section, .experience .audience-section, .experience .why-section { border-top: 1px solid var(--line); }
@@ -999,7 +1004,8 @@ body.service-detail-open { overflow: hidden; }
   .experience .audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
-  .experience .brand-logo-img { width: 108px; }
+  .experience .brand-logo-frame { flex-basis: 132px; width: 132px; height: 66px; }
+  .experience .brand-logo-static { width: 108px; }
   .experience .footer-brand { flex-direction: column; gap: 12px; }
   .experience .pillar-grid, .experience .audience-grid { grid-template-columns: 1fr; }
   .experience .audience-card { padding: 20px; }
