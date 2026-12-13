@@ -1011,3 +1011,9 @@ body.service-detail-open { overflow: hidden; }
   .experience .audience-card { padding: 20px; }
   .experience .hero-origin { max-width: 32ch; margin-inline: auto; line-height: 1.6; }
 }
+
+/* Keep homepage and secondary-page navigation hover treatment consistent. */
+.experience .nav-links a::after,
+.experience .nav-links a:hover::after,
+.experience .nav-links a:focus-visible::after,
+.experience .nav-links a.is-active::after { display: none; }

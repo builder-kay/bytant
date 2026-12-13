@@ -14,6 +14,7 @@
     drawer.setAttribute('aria-hidden', String(!open));
     drawer.inert = !open;
     toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     document.body.classList.toggle('drawer-open', open);
     if (open) close?.focus();
     else if (drawer.contains(document.activeElement)) toggle.focus();
