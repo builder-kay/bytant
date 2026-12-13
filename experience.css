@@ -36,7 +36,7 @@
 .experience .hero::before {
   background:
     linear-gradient(#100e1599, #100e15b3),
-    url('assets/img/bytant-team-hero.webp') 60% center / cover no-repeat;
+    url('assets/img/bytant-team-portrait.webp') 50% center / cover no-repeat;
 }
 .experience .hero::after { display: none; }
 .experience .hero-copy { max-width: 800px; padding: 0; }
@@ -303,7 +303,7 @@
   .experience .hero::before {
     background:
     linear-gradient(#100e1599, #100e15b3),
-    url('assets/img/bytant-team-hero.webp') 63% center / cover no-repeat;
+    url('assets/img/bytant-team-portrait.webp') 50% center / cover no-repeat;
   }
   .orbital-system { transform: translateY(35px) scale(.8); }
   .experience .hero-youtube { margin-top: 20px; }.hero-bottom { bottom: 20px; font-size: 8px; padding-top: 17px; }

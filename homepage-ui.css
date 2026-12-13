@@ -42,7 +42,7 @@
 .experience #products .section-heading .eyebrow, .experience #impact .eyebrow { color: var(--color-purple-soft); }
 .experience #products .text-link, .experience #products .section-more a { color: var(--color-purple-soft); }
 .experience .hero::before {
-  background: linear-gradient(90deg, #100e15d9 0%, #100e15a8 38%, #100e1560 68%, #100e152e 100%), linear-gradient(0deg, #100e1550, transparent 48%), url('assets/img/bytant-team-hero.webp') 60% center / cover no-repeat;
+  background: linear-gradient(180deg, #100e15b8 0%, #100e157d 42%, #100e1566 100%), linear-gradient(90deg, #100e1545, #100e1545), url('assets/img/bytant-team-portrait.webp') 50% center / cover no-repeat;
 }
 
 /* All six services are visible together, with a little extra room for the two primary offers. */
