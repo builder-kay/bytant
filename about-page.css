@@ -192,7 +192,9 @@ body:has(.about-values-grid) main > .page-section:last-of-type .page-button { ba
 }
 
 /* Founder portrait and founder story refinements. */
-body:has(.about-values-grid) .about-team-image img { aspect-ratio: 16 / 9; object-position: center; }
+body:has(.about-values-grid) .about-team-image img {
+  width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; object-position: center;
+}
 body:has(.about-values-grid) .about-team-image figcaption {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   padding: 18px 22px; border-top: 1px solid #ffffff24; background: #2b2035;
@@ -209,6 +211,6 @@ body:has(.about-values-grid) .page-section:nth-of-type(3) .pillar-page-grid {
 body:has(.about-values-grid) .pillar-page-card { min-height: 300px; background: #fff; }
 body:has(.about-values-grid) .page-section:has(.about-values-grid) .about-values-grid .page-card { background: #fff; }
 @media (max-width: 760px) {
-  body:has(.about-values-grid) .about-team-image img { aspect-ratio: 16 / 9; }
+  body:has(.about-values-grid) .about-team-image img { height: auto; aspect-ratio: auto; object-fit: contain; }
   body:has(.about-values-grid) .about-team-image figcaption { align-items: flex-start; flex-direction: column; padding: 16px 18px; }
 }
