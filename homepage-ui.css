@@ -168,6 +168,15 @@
   .experience .build-workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .experience #mission .build-workflow::before, .experience #mission .build-workflow::after { display: none; }
   .experience #mission .workflow-number { margin-left: 0; }
+  .experience .service-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .experience .service-bento .service-card,
+  .experience .service-bento .service-card:nth-child(-n+2) { grid-column: span 1; }
+  .experience .service-bento .service-card { min-height: 0; }
+  .experience .service-bento .service-visual,
+  .experience .service-bento .service-card:nth-child(-n+2) .service-visual { height: clamp(150px, 25vw, 220px); }
+  .experience .service-bento .service-card-copy { padding: clamp(18px, 3vw, 26px); }
+  .experience .service-bento .service-card h3 { font-size: clamp(21px, 3vw, 27px); }
+  .experience .service-bento .service-card .primary-btn { width: 100%; padding-inline: 12px; }
 }
 @media (max-width: 860px) {
   .experience .site-header .nav-actions { display: none; }
