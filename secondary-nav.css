@@ -1,0 +1,72 @@
+/* Shared secondary-page header: match the homepage glass navigation. */
+.site-header {
+  position: sticky;
+  z-index: 60;
+  top: 12px;
+  width: min(1440px, calc(100% - 48px));
+  min-height: 76px;
+  margin: 12px auto -88px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  border: 1px solid #ffffffc9;
+  border-radius: 999px;
+  background: #ffffffa8;
+  box-shadow: 0 12px 36px #21192e16, inset 0 1px 0 #ffffffd9;
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+}
+.site-header .brand { display: inline-flex; flex: 0 0 148px; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; }
+.brand-logo-frame { position: relative; display: block; width: 148px; height: 74px; }
+.brand-logo-img { position: absolute; top: 50%; left: 50%; display: block; width: 122px; height: auto; max-width: none; transform: translate(-50%, -50%); object-fit: contain; transition: opacity .2s ease; }
+.brand-logo-motion { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; object-fit: contain; pointer-events: none; transition: opacity .22s ease; }
+.brand-logo-frame.is-motion-ready .brand-logo-static { opacity: 0; }
+.brand-logo-frame.is-motion-ready .brand-logo-motion { opacity: 1; }
+.site-header .nav-links { display: flex; flex: 1; align-items: center; justify-content: center; gap: clamp(2px, .35vw, 6px); color: #51475e; font-size: 14px; font-weight: 600; }
+.site-header .nav-links a { padding: 11px clamp(7px, .75vw, 12px); border-radius: 999px; white-space: nowrap; transition: color .2s ease, background .2s ease; }
+.site-header .nav-links a:hover, .site-header .nav-links a:focus-visible { color: #5520c6; background: #6d28f012; }
+.site-header .nav-links a.is-active, .site-header .nav-links a[aria-current="page"] { color: #5520c6; background: #6d28f018; }
+.site-header .nav-actions { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; }
+.site-header .nav-chat-btn { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 1px solid #21192e30; border-radius: 999px; background: #ffffff7a; color: #21192e; font-size: 13px; font-weight: 650; white-space: nowrap; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.site-header .nav-chat-btn:hover { transform: translateY(-1px); border-color: #5520c66b; background: #fff; }
+.site-header .nav-chat-btn i { color: #178653; font-size: 16px; }
+.site-header .primary-btn, .mobile-drawer .primary-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 0 19px; border: 0; border-radius: 999px; background: #f2b33d; color: #21192e; font-size: 14px; font-weight: 700; white-space: nowrap; transition: background .2s ease, transform .2s ease; }
+.site-header .primary-btn:hover, .mobile-drawer .primary-btn:hover { transform: translateY(-1px); background: #ffc957; }
+.site-header .menu-toggle { display: none; width: 46px; height: 46px; place-items: center; border: 1px solid #21192e22; border-radius: 50%; background: #21192e; color: #fff; font-size: 19px; cursor: pointer; }
+.drawer-backdrop { position: fixed; z-index: 80; inset: 0; background: #110b1b70; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+.mobile-drawer { position: fixed; z-index: 90; inset: 0 0 0 auto; width: min(88vw, 390px); height: 100dvh; padding: 20px; display: flex; flex-direction: column; gap: 24px; overflow-y: auto; border-left: 1px solid #ffffffa8; background: #f8f3fcf5; box-shadow: -24px 0 70px #110b1b35; -webkit-backdrop-filter: blur(28px) saturate(150%); backdrop-filter: blur(28px) saturate(150%); transform: translateX(105%); transition: transform .32s cubic-bezier(.22,1,.36,1); }
+.mobile-drawer.is-open { transform: translateX(0); }
+body.drawer-open { overflow: hidden; }
+.drawer-header { display: flex; align-items: center; justify-content: space-between; }
+.drawer-brand { display: inline-flex; align-items: center; }
+.drawer-logo-img { display: block; width: 132px; height: auto; object-fit: contain; }
+.drawer-close { width: 44px; height: 44px; border: 1px solid #21192e24; border-radius: 50%; background: #fff; color: #21192e; font-size: 26px; cursor: pointer; }
+.drawer-links { display: grid; gap: 7px; }
+.drawer-links a { min-height: 48px; padding: 12px 15px; display: flex; align-items: center; border: 1px solid transparent; border-radius: 12px; color: #21192e; font-size: 16px; font-weight: 600; transition: color .2s ease, background .2s ease, border-color .2s ease; }
+.drawer-links a:hover, .drawer-links a:focus-visible, .drawer-links a.is-active, .drawer-links a[aria-current="page"] { border-color: #6d28f02a; background: #6d28f010; color: #5520c6; }
+.drawer-actions { display: grid; gap: 10px; margin-top: auto; padding-top: 18px; border-top: 1px solid #21192e18; }
+.drawer-actions .nav-chat-btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid #21192e2e; border-radius: 999px; background: #fff; color: #21192e; font-size: 14px; font-weight: 650; }
+.drawer-actions .nav-chat-btn i { color: #178653; }
+.site-header.is-mobile-scrolled .brand, .site-header.is-mobile-scrolled .nav-actions { opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none; }
+.site-header .brand, .site-header .nav-actions { transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
+.site-header.is-mobile-scrolled .menu-toggle { pointer-events: auto; }
+@media (max-width: 1180px) {
+  .site-header { gap: 10px; }
+  .site-header .nav-links { display: none; }
+  .site-header .menu-toggle { display: grid; }
+  .site-header .nav-actions { margin-left: auto; }
+}
+@media (max-width: 860px) {
+  .site-header { position: fixed; inset: 0 0 auto; width: 100%; min-height: 70px; margin: 0; padding: 8px 18px; border-radius: 0; background: #ffffffc7; }
+  .site-header .nav-actions { display: none; }
+  .site-header .brand-logo-frame { width: 132px; height: 66px; }
+  .site-header .brand-logo-img { width: 116px; }
+  .site-header .menu-toggle { flex: 0 0 46px; }
+  .site-header.is-mobile-scrolled { background: #ffffffee; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header *, .mobile-drawer, .drawer-backdrop { transition-duration: .01ms !important; }
+}
