@@ -232,3 +232,59 @@
 .experience .site-header .nav-links a { color: #ffffff; text-shadow: 0 1px 8px #00000075; }
 .experience .site-header .nav-links a:hover, .experience .site-header .nav-links a.is-active { color: var(--color-purple-soft); }
 .experience .brands-marquee:hover .brand-set > i { color: var(--color-purple); }
+
+/* Service cards: sharper contrast, clearer hierarchy, and a consistent detail action. */
+.experience .service-bento .service-card {
+  --service-accent: #6d28f0;
+  border: 1px solid #d7c7e8;
+  border-top: 3px solid var(--service-accent);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 24px #21192e0b, 0 1px 2px #21192e0a;
+}
+.experience .service-bento .service-card:nth-child(2) { --service-accent: #a05ae8; }
+.experience .service-bento .service-card:nth-child(3) { --service-accent: #7351b7; }
+.experience .service-bento .service-card:nth-child(4) { --service-accent: #594679; }
+.experience .service-bento .service-card:nth-child(5) { --service-accent: #8d55c8; }
+.experience .service-bento .service-card:nth-child(6) { --service-accent: #bd74a5; }
+.experience .service-bento .service-visual { position: relative; height: 188px; background: #21192e; }
+.experience .service-bento .service-card:nth-child(-n+2) .service-visual { height: 238px; }
+.experience .service-bento .service-visual::after {
+  position: absolute; inset: 35% 0 0; content: "";
+  background: linear-gradient(180deg, transparent, #21192e55);
+  pointer-events: none;
+}
+.experience .service-bento .service-card-copy { padding: 24px 25px 25px; }
+.experience .service-bento .service-category {
+  display: inline-flex; align-items: center; min-height: 27px; padding: 4px 9px;
+  border: 1px solid #e1d5ed;
+  border-radius: 999px; background: #f7f2fc;
+  color: #493565; font-size: 10px; letter-spacing: .1em;
+}
+.experience .service-bento .service-card h3 { margin: 14px 0 9px; font-size: clamp(21px, 2vw, 27px); line-height: 1.15; letter-spacing: -.035em; }
+.experience .service-bento .service-card p { max-width: 42ch; color: #574d62; font-size: 15px; line-height: 1.65; }
+.experience .service-bento .service-tags {
+  display: inline-flex; width: fit-content; max-width: 100%; margin: 17px 0 20px; padding: 8px 11px;
+  border: 1px solid #e4d9ed; border-radius: 10px; background: #f8f4fb;
+  color: #514363; font-size: 12px; line-height: 1.45;
+}
+.experience .service-bento .service-card .primary-btn {
+  width: 100%; min-height: 46px; justify-content: space-between; gap: 12px;
+  padding-inline: 15px; border: 1px solid #21192e; border-radius: 12px;
+  background: #21192e; color: #fff; font-weight: 650; text-align: left;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.experience .service-bento .service-card .primary-btn::after { content: "↗"; font-size: 17px; line-height: 1; }
+.experience .service-bento .service-card .primary-btn:hover { transform: translateY(-1px); border-color: #5520c6; background: #5520c6; color: #fff; }
+.experience .service-bento .service-card:focus-within { box-shadow: 0 0 0 3px #6d28f04d, 0 18px 42px #21192e18; }
+@media (max-width: 1023px) {
+  .experience .service-bento .service-card-copy { padding: 21px; }
+}
+@media (max-width: 700px) {
+  .experience .service-bento .service-visual,
+  .experience .service-bento .service-card:nth-child(-n+2) .service-visual { height: clamp(190px, 56vw, 250px); }
+  .experience .service-bento .service-card-copy { padding: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience .service-bento .service-card .primary-btn { transition: none; }
+}
