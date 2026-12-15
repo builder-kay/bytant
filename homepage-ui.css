@@ -269,12 +269,11 @@
   color: #514363; font-size: 12px; line-height: 1.45;
 }
 .experience .service-bento .service-card .primary-btn {
-  width: 100%; min-height: 46px; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 46px; justify-content: center; gap: 12px;
   padding-inline: 15px; border: 1px solid #21192e; border-radius: 12px;
-  background: #21192e; color: #fff; font-weight: 650; text-align: left;
+  background: #21192e; color: #fff; font-weight: 650; text-align: center;
   transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
-.experience .service-bento .service-card .primary-btn::after { content: "↗"; font-size: 17px; line-height: 1; }
 .experience .service-bento .service-card .primary-btn:hover { transform: translateY(-1px); border-color: #5520c6; background: #5520c6; color: #fff; }
 .experience .service-bento .service-card:focus-within { box-shadow: 0 0 0 3px #6d28f04d, 0 18px 42px #21192e18; }
 @media (max-width: 1023px) {
